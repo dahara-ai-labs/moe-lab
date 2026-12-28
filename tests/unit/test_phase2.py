@@ -155,6 +155,7 @@ def test_each_phase2_claim_text_sits_in_its_own_section():
            ('dispatch.', ['Dispatch backends and capacity factor (#28)']), ('public.', ['Public models (#30)']),
            ('sinkhorn.', ['Sinkhorn routing (#12)']), ('deletion.', ['Deletion tuning on an MoE (#13)']), ('noise.', ['Why so many results are inconclusive', 'What it cost']),
            ('expert_choice.', ['Expert-choice routing (#11)']), ('remoe.', ['ReMoE: ReLU routing (#15)']),
+           ('mod.', ['Mixture-of-Depths (#14)']), ('stablemoe.', ['StableMoE router freeze (#16)']), ('mtp.', ['Multi-token prediction (#16)']),
            ('seedwave.', ['Seed wave: five seeds for the pre-registered comparisons', 'What it cost']),
            ('monitoring.', ['Monitoring metrics (#23): the first monitored run']),
            ('checks.', None),   # checks.: README wording that names a window or a definition; the sentence sits in any section

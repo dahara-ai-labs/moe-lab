@@ -1,0 +1,16 @@
+[mod-fm-moe-s1] 662 steps x 32,768 tok from clock 0M | ffn=moe E=64 k=8 h=128 | params total 139.9M active 40.9M | NVIDIA H100 80GB HBM3
+[mod-fm-moe-s1]    1.5M  train 7.5674  val 7.4528 maxvio 5.81 dead 100  27,117 tok/s
+[mod-fm-moe-s1]    3.0M  train 6.9222  val 6.8924 maxvio 4.62 dead 85  27,314 tok/s
+[mod-fm-moe-s1]    4.5M  train 6.5931  val 6.5064 maxvio 3.53 dead 13  33,356 tok/s
+[mod-fm-moe-s1]    6.0M  train 6.2299  val 6.2522 maxvio 2.58 dead 0  40,726 tok/s
+[mod-fm-moe-s1]    7.5M  train 6.0510  val 6.0670 maxvio 2.24 dead 0  47,428 tok/s
+[mod-fm-moe-s1]    9.0M  train 5.8317  val 5.8535 maxvio 1.97 dead 0  53,476 tok/s
+[mod-fm-moe-s1]   10.5M  train 5.6609  val 5.6983 maxvio 1.69 dead 0  58,881 tok/s
+[mod-fm-moe-s1]   12.0M  train 5.5267  val 5.6000 maxvio 1.43 dead 0  63,778 tok/s
+[mod-fm-moe-s1]   13.5M  train 5.4176  val 5.4797 maxvio 1.20 dead 0  68,158 tok/s
+[mod-fm-moe-s1]   15.0M  train 5.3253  val 5.3841 maxvio 1.07 dead 0  72,245 tok/s
+[mod-fm-moe-s1]   16.5M  train 5.2549  val 5.2883 maxvio 0.93 dead 0  76,002 tok/s
+[mod-fm-moe-s1]   18.0M  train 5.1194  val 5.2067 maxvio 0.81 dead 0  79,463 tok/s
+[mod-fm-moe-s1]   19.5M  train 5.0842  val 5.0897 maxvio 0.84 dead 0  82,647 tok/s
+[mod-fm-moe-s1]   21.0M  train 4.9186  val 4.9699 maxvio 0.53 dead 0  85,597 tok/s
+[mod-fm-moe-s1] done: val 4.9303 | 86,923 tok/s | peak 54.20 GiB | 294s | $0.323

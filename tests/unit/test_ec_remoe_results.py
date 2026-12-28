@@ -167,7 +167,7 @@ def test_costs_run_counts_and_the_published_noise_estimate_are_unchanged_or_sepa
     assert P['cost']['expert_choice']['runs'] == 8 and P['cost']['remoe']['runs'] == 2
     assert sum(cost.values()) == pytest.approx(4.2625, abs=1e-4)
     assert P['cost']['runs'] == 51                                                       # the phase-2a total is untouched
-    assert P['checks']['runs']['total'] == len(list(R.glob('run_*.json'))) == 139 and P['checks']['runs']['main_study'] == 115
+    assert P['checks']['runs']['total'] == len(list(R.glob('run_*.json'))) == 160 and P['checks']['runs']['main_study'] == 136      # 139 and 115 before the Mixture-of-Depths, StableMoE and MTP wave
     n = P['noise']
     assert n['sigma'] == pytest.approx(0.028998, abs=1e-6) and n['summary']['horizon30m']['n'] == 29      # the pooled SD is the published 29-pair figure
     d30 = [val(a + '-s1') - val(a) for a in ('ec-cf1', 'ec-cf2', 'ec-ctl-k8', 'ec-ctl-k16', 'rt-relu')]

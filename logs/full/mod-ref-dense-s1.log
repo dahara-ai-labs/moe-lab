@@ -1,0 +1,21 @@
+[mod-ref-dense-s1] 915 steps x 32,768 tok from clock 0M | ffn=dense | params total 40.6M active 40.6M | NVIDIA H200
+[mod-ref-dense-s1]    1.5M  train 7.4219  val 7.3553  413,897 tok/s
+[mod-ref-dense-s1]    3.0M  train 6.9635  val 6.9462  413,860 tok/s
+[mod-ref-dense-s1]    4.5M  train 6.6740  val 6.5801  413,820 tok/s
+[mod-ref-dense-s1]    6.0M  train 6.2742  val 6.2931  413,742 tok/s
+[mod-ref-dense-s1]    7.5M  train 6.0687  val 6.0598  413,690 tok/s
+[mod-ref-dense-s1]    9.0M  train 5.8605  val 5.8752  413,606 tok/s
+[mod-ref-dense-s1]   10.5M  train 5.6801  val 5.7208  413,645 tok/s
+[mod-ref-dense-s1]   12.0M  train 5.5382  val 5.6006  413,615 tok/s
+[mod-ref-dense-s1]   13.5M  train 5.4355  val 5.4885  413,534 tok/s
+[mod-ref-dense-s1]   15.0M  train 5.3417  val 5.4000  413,561 tok/s
+[mod-ref-dense-s1]   16.5M  train 5.2814  val 5.3122  413,598 tok/s
+[mod-ref-dense-s1]   18.0M  train 5.1638  val 5.2469  413,628 tok/s
+[mod-ref-dense-s1]   19.5M  train 5.1623  val 5.1755  413,651 tok/s
+[mod-ref-dense-s1]   21.0M  train 5.0512  val 5.1050  413,651 tok/s
+[mod-ref-dense-s1]   22.5M  train 5.0030  val 5.0348  413,611 tok/s
+[mod-ref-dense-s1]   24.0M  train 4.9507  val 4.9759  413,533 tok/s
+[mod-ref-dense-s1]   25.5M  train 4.8944  val 4.9206  413,442 tok/s
+[mod-ref-dense-s1]   27.0M  train 4.7697  val 4.8184  413,453 tok/s
+[mod-ref-dense-s1]   28.5M  train 4.6709  val 4.7299  413,444 tok/s
+[mod-ref-dense-s1] done: val 4.6603 | 413,457 tok/s | peak 26.93 GiB | 86s | $0.119

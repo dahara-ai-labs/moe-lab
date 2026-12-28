@@ -46,9 +46,9 @@ A block is MoD when `i % mod_every == mod_every - 1`, so with `mod_every=2` bloc
 
 ## What we measured here
 
-**What you can take away today:** skipped tokens pass through exactly unchanged and the FLOP saving is about 27%; whether quality holds at equal FLOPs is not measured yet.
+**What you can take away today:** skipped tokens pass through exactly unchanged and the FLOP saving is about 27%. On nine 30M-token runs (two seeds each) MoD *wins* on loss at equal FLOPs against FLOP-matched references on both seeds, but at equal tokens it is *inconclusive* (not distinguishable from the unmodified model), so the equal-FLOPs margin is about what the extra tokens buy; the measured speed-up is 1.2× to 1.3× where cards matched (1.03× against an H200 reference; no same-host A/B), and making evaluation causal costs under 0.0002 in loss.
 
-**Implemented, not run yet ([open issue #14](https://github.com/daharalabs/moe-lab/issues/14)).** The code, unit tests (capacity counts, skipped tokens copied unchanged, gradient to the router, causality of the evaluation path, bit-identical defaults) and the arms are in. No GPU run has been made, so there is no loss or throughput result. This page is the pre-registration of what will be tested; it will be updated with the results.
+**Run: nine training runs, results at the end of this section ([issue #14](https://github.com/daharalabs/moe-lab/issues/14) stays open for the measurements that were not run).** The code, unit tests (capacity counts, skipped tokens copied unchanged, gradient to the router, causality of the evaluation path, bit-identical defaults) and the arms are in. The rest of this section up to *Result* is the pre-registration that was written before any run; it is kept as it was.
 
 Fields `ModelCfg.mod_capacity` (0 = off), `mod_every` and `mod_eval`; code in `moelab/mod.py`, arms in `moelab/arms/mod.py`. With the default `mod_capacity=0` every number is unchanged (checked bit for bit). Arms, 30M tokens, capacity 12.5%, every other block, two seeds each:
 
@@ -62,6 +62,14 @@ Because a MoD run uses fewer FLOPs per token, equal tokens is not equal FLOPs. T
 **How to read the result.** The comparison that decides is at equal FLOPs: each MoD run against the FLOP-matched baseline of the same seed, validation loss measured with the causal predictor. **Win**: MoD lower by more than 0.09 on both seeds. **Loss**: higher by more than 0.09 on both seeds. **Inconclusive**: anything else, including gains that appear only with the non-causal top-$`c`$ path. At equal tokens (against `bal-dense`, `bal-bias-seq`) MoD uses about 27% fewer FLOPs per token, so the same loss there is already reportable, stated as "same loss at fewer FLOPs" while the equal-FLOPs verdict decides. Throughput is reported as a ratio to the baseline, not as a pass-rule verdict: the 2x mechanism rule cannot be reached by a 27% saving. Mismatch metrics are reported as they come: `val(predictor) - val(topk)`, the fraction of tokens the predictor processes against the 12.5% of training, and its precision and recall.
 
 *Logging note:* the `aux` curve of a MoD run includes the predictors' binary cross-entropy (summed over MoD blocks, next to any MoE balance loss), and the gradient-norm clip includes the predictors' gradients; the BCE alone is the `mod_bce` curve and `row['mod']` in the step log. The predictor's input is detached, so it cannot change any other weight.
+
+**Result.** The README section [Mixture-of-Depths (#14)](../../README.md#mixture-of-depths-14) has every number; in short, under the pass rule above:
+
+- **Equal FLOPs (the decisive comparison): wins on both seeds, with caveats.** `mod-c125` against `mod-fm-dense`: -0.282 / -0.282; `mod-moe-c125` against `mod-fm-moe`: -0.470 / -0.253. The margin is about what 38% more tokens buys (the FLOP-matched references are 0.299 / 0.337 and 0.448 / 0.245 above their equal-token twins); the FLOP-matched references ran on an H200 in 3 of 4 runs and the MoD runs on an H100; the two seeds of `mod-fm-moe` differ by -0.174.
+- **Equal tokens: inconclusive.** +0.016 / +0.056 for the dense model (against `bal-dense` and `mod-ref-dense-s1`) and -0.022 / -0.008 for the MoE (against `bal-bias-seq`): no loss difference was detected at about 27% fewer FLOPs per token; the dense runs are higher on both seeds, by less than 0.09.
+- **Throughput: not a pass-rule verdict, as written above.** 1.22× (dense, same card) and 1.29× / 1.33× (MoE) the tokens per second of the equal-token references, against 1.38× from the FLOP count; peak memory 24.5 against 26.9 GiB (dense) and 42.8 / 42.6 against 55.6 / 55.9 GiB (MoE). No same-host A/B.
+- **Mismatch metrics.** Predictor, threshold and non-causal top-k validation losses agree to within 0.00012; the predictor processes 11.1% to 11.8% of tokens in a MoD block against 12.5% in training, with precision 0.84 to 0.90 and recall 0.75 to 0.85. Load balance of the MoE runs is unchanged.
+- One capacity, one recipe, two seeds, a seed noise of 0.029 per run; the nine runs cost \$1.95 as logged (Modal billing is the source of truth).
 
 ## Common mistakes
 

@@ -6418,17 +6418,17 @@ claims:
     fmt: ".2f"
     suffix: " GPU-hours"
   - id: p2d-048
-    text: "139 training runs"
+    text: "160 training runs"
     glob: results/full/run_*.json
     agg: count
     fmt: "d"
     suffix: " training runs"
   - id: p2d-049
-    text: "128 of 139"
+    text: "149 of 160"
     file: docs/phase2.json
     key: checks.runs.jsonl_files
     fmt: "d"
-    suffix: " of 139"
+    suffix: " of 160"
   - id: p2d-050
     text: "258"
     file: docs/phase2.json
@@ -8561,3 +8561,1778 @@ claims:
     key: expert_choice.runs.ec-ctl-k8-s1.dead_max_all
     fmt: "d"
     context: "### Expert-choice routing (#11)"
+
+  # ---- Mixture-of-Depths (#14), StableMoE router freeze and multi-token prediction (#16): docs/phase2.json blocks mod, stablemoe, mtp, cost.mod / stablemoe / mtp / wave2, noise
+  - id: p2g-cost-mod-cost-usd
+    text: "$1.95"
+    file: docs/phase2.json
+    key: cost.mod.cost_usd
+    fmt: ".2f"
+    prefix: "$"
+  - id: p2g-cost-stablemoe-cost-usd
+    text: "$3.55"
+    file: docs/phase2.json
+    key: cost.stablemoe.cost_usd
+    fmt: ".2f"
+    prefix: "$"
+  - id: p2g-cost-mtp-cost-usd
+    text: "$3.18"
+    file: docs/phase2.json
+    key: cost.mtp.cost_usd
+    fmt: ".2f"
+    prefix: "$"
+  - id: p2g-cost-wave2-cost-usd
+    text: "$8.68"
+    file: docs/phase2.json
+    key: cost.wave2.cost_usd
+    fmt: ".2f"
+    prefix: "$"
+  - id: p2g-cost-wave2-gpu-hours
+    text: "2.09"
+    file: docs/phase2.json
+    key: cost.wave2.gpu_hours
+    fmt: ".2f"
+  - id: p2g-cost-wave2-h200-cost-logged
+    text: "$2.11"
+    file: docs/phase2.json
+    key: cost.wave2.h200_cost_logged
+    fmt: ".2f"
+    prefix: "$"
+  - id: p2g-cost-wave2-h200-wall-s
+    text: "1,524"
+    file: docs/phase2.json
+    key: cost.wave2.h200_wall_s
+    fmt: ",.0f"
+  - id: p2g-noise-sigma-with-all-waves
+    text: "0.033"
+    file: docs/phase2.json
+    key: noise.sigma_with_all_waves
+    fmt: ".3f"
+  - id: p2g-noise-n30-with-all-waves
+    text: "42"
+    file: docs/phase2.json
+    key: noise.n30_with_all_waves
+    fmt: "d"
+    context: "### Why so many results are inconclusive"
+  - id: p2g-checks-main-study
+    text: "136"
+    file: docs/phase2.json
+    key: checks.runs.main_study
+    fmt: "d"
+    context: "(136 in the main study"
+  - id: p2g-checks-log-files
+    text: "127"
+    file: docs/phase2.json
+    key: checks.runs.log_files
+    fmt: "d"
+    context: "<name>.log (console) for 127"
+  - id: p2g-mod-runs-mod-c125-val
+    text: "4.689"
+    file: docs/phase2.json
+    key: mod.runs.mod-c125.val
+    fmt: ".3f"
+  - id: p2g-mod-runs-mod-c125-tok-s
+    text: "424,626"
+    file: docs/phase2.json
+    key: mod.runs.mod-c125.tok_s
+    fmt: ",.0f"
+  - id: p2g-mod-runs-mod-c125-peak-gib
+    text: "24.47"
+    file: docs/phase2.json
+    key: mod.runs.mod-c125.peak_gib
+    fmt: ".2f"
+  - id: p2g-mod-runs-mod-c125-cost-usd
+    text: "$0.128"
+    file: docs/phase2.json
+    key: mod.runs.mod-c125.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mod-runs-mod-c125-flops-per-token
+    text: "217.7M"
+    file: docs/phase2.json
+    key: mod.runs.mod-c125.flops_per_token
+    fmt: ".1f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-c125-tokens
+    text: "29.98M"
+    file: docs/phase2.json
+    key: mod.runs.mod-c125.tokens
+    fmt: ".2f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-c125-s1-val
+    text: "4.716"
+    file: docs/phase2.json
+    key: mod.runs.mod-c125-s1.val
+    fmt: ".3f"
+  - id: p2g-mod-runs-mod-c125-s1-tok-s
+    text: "425,113"
+    file: docs/phase2.json
+    key: mod.runs.mod-c125-s1.tok_s
+    fmt: ",.0f"
+  - id: p2g-mod-runs-mod-c125-s1-peak-gib
+    text: "24.47"
+    file: docs/phase2.json
+    key: mod.runs.mod-c125-s1.peak_gib
+    fmt: ".2f"
+  - id: p2g-mod-runs-mod-c125-s1-cost-usd
+    text: "$0.129"
+    file: docs/phase2.json
+    key: mod.runs.mod-c125-s1.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mod-runs-mod-c125-s1-flops-per-token
+    text: "217.7M"
+    file: docs/phase2.json
+    key: mod.runs.mod-c125-s1.flops_per_token
+    fmt: ".1f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-c125-s1-tokens
+    text: "29.98M"
+    file: docs/phase2.json
+    key: mod.runs.mod-c125-s1.tokens
+    fmt: ".2f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-moe-c125-val
+    text: "4.635"
+    file: docs/phase2.json
+    key: mod.runs.mod-moe-c125.val
+    fmt: ".3f"
+  - id: p2g-mod-runs-mod-moe-c125-tok-s
+    text: "132,563"
+    file: docs/phase2.json
+    key: mod.runs.mod-moe-c125.tok_s
+    fmt: ",.0f"
+  - id: p2g-mod-runs-mod-moe-c125-peak-gib
+    text: "42.82"
+    file: docs/phase2.json
+    key: mod.runs.mod-moe-c125.peak_gib
+    fmt: ".2f"
+  - id: p2g-mod-runs-mod-moe-c125-cost-usd
+    text: "$0.383"
+    file: docs/phase2.json
+    key: mod.runs.mod-moe-c125.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mod-runs-mod-moe-c125-flops-per-token
+    text: "218.7M"
+    file: docs/phase2.json
+    key: mod.runs.mod-moe-c125.flops_per_token
+    fmt: ".1f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-moe-c125-tokens
+    text: "29.98M"
+    file: docs/phase2.json
+    key: mod.runs.mod-moe-c125.tokens
+    fmt: ".2f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-moe-c125-s1-val
+    text: "4.677"
+    file: docs/phase2.json
+    key: mod.runs.mod-moe-c125-s1.val
+    fmt: ".3f"
+  - id: p2g-mod-runs-mod-moe-c125-s1-tok-s
+    text: "145,333"
+    file: docs/phase2.json
+    key: mod.runs.mod-moe-c125-s1.tok_s
+    fmt: ",.0f"
+  - id: p2g-mod-runs-mod-moe-c125-s1-peak-gib
+    text: "42.60"
+    file: docs/phase2.json
+    key: mod.runs.mod-moe-c125-s1.peak_gib
+    fmt: ".2f"
+  - id: p2g-mod-runs-mod-moe-c125-s1-cost-usd
+    text: "$0.348"
+    file: docs/phase2.json
+    key: mod.runs.mod-moe-c125-s1.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mod-runs-mod-moe-c125-s1-flops-per-token
+    text: "218.7M"
+    file: docs/phase2.json
+    key: mod.runs.mod-moe-c125-s1.flops_per_token
+    fmt: ".1f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-moe-c125-s1-tokens
+    text: "29.98M"
+    file: docs/phase2.json
+    key: mod.runs.mod-moe-c125-s1.tokens
+    fmt: ".2f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-fm-dense-val
+    text: "4.971"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-dense.val
+    fmt: ".3f"
+  - id: p2g-mod-runs-mod-fm-dense-tok-s
+    text: "411,587"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-dense.tok_s
+    fmt: ",.0f"
+  - id: p2g-mod-runs-mod-fm-dense-peak-gib
+    text: "26.93"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-dense.peak_gib
+    fmt: ".2f"
+  - id: p2g-mod-runs-mod-fm-dense-cost-usd
+    text: "$0.088"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-dense.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mod-runs-mod-fm-dense-flops-per-token
+    text: "299.9M"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-dense.flops_per_token
+    fmt: ".1f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-fm-dense-tokens
+    text: "21.76M"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-dense.tokens
+    fmt: ".2f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-fm-dense-s1-val
+    text: "4.998"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-dense-s1.val
+    fmt: ".3f"
+  - id: p2g-mod-runs-mod-fm-dense-s1-tok-s
+    text: "412,227"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-dense-s1.tok_s
+    fmt: ",.0f"
+  - id: p2g-mod-runs-mod-fm-dense-s1-peak-gib
+    text: "26.93"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-dense-s1.peak_gib
+    fmt: ".2f"
+  - id: p2g-mod-runs-mod-fm-dense-s1-cost-usd
+    text: "$0.088"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-dense-s1.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mod-runs-mod-fm-dense-s1-flops-per-token
+    text: "299.9M"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-dense-s1.flops_per_token
+    fmt: ".1f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-fm-dense-s1-tokens
+    text: "21.76M"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-dense-s1.tokens
+    fmt: ".2f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-fm-moe-val
+    text: "5.105"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-moe.val
+    fmt: ".3f"
+  - id: p2g-mod-runs-mod-fm-moe-tok-s
+    text: "102,653"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-moe.tok_s
+    fmt: ",.0f"
+  - id: p2g-mod-runs-mod-fm-moe-peak-gib
+    text: "55.06"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-moe.peak_gib
+    fmt: ".2f"
+  - id: p2g-mod-runs-mod-fm-moe-cost-usd
+    text: "$0.346"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-moe.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mod-runs-mod-fm-moe-flops-per-token
+    text: "301.7M"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-moe.flops_per_token
+    fmt: ".1f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-fm-moe-tokens
+    text: "21.69M"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-moe.tokens
+    fmt: ".2f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-fm-moe-s1-val
+    text: "4.930"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-moe-s1.val
+    fmt: ".3f"
+  - id: p2g-mod-runs-mod-fm-moe-s1-tok-s
+    text: "86,923"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-moe-s1.tok_s
+    fmt: ",.0f"
+  - id: p2g-mod-runs-mod-fm-moe-s1-peak-gib
+    text: "54.20"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-moe-s1.peak_gib
+    fmt: ".2f"
+  - id: p2g-mod-runs-mod-fm-moe-s1-cost-usd
+    text: "$0.323"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-moe-s1.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mod-runs-mod-fm-moe-s1-flops-per-token
+    text: "301.7M"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-moe-s1.flops_per_token
+    fmt: ".1f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-fm-moe-s1-tokens
+    text: "21.69M"
+    file: docs/phase2.json
+    key: mod.runs.mod-fm-moe-s1.tokens
+    fmt: ".2f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-ref-dense-s1-val
+    text: "4.660"
+    file: docs/phase2.json
+    key: mod.runs.mod-ref-dense-s1.val
+    fmt: ".3f"
+  - id: p2g-mod-runs-mod-ref-dense-s1-tok-s
+    text: "413,457"
+    file: docs/phase2.json
+    key: mod.runs.mod-ref-dense-s1.tok_s
+    fmt: ",.0f"
+  - id: p2g-mod-runs-mod-ref-dense-s1-peak-gib
+    text: "26.93"
+    file: docs/phase2.json
+    key: mod.runs.mod-ref-dense-s1.peak_gib
+    fmt: ".2f"
+  - id: p2g-mod-runs-mod-ref-dense-s1-cost-usd
+    text: "$0.119"
+    file: docs/phase2.json
+    key: mod.runs.mod-ref-dense-s1.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mod-runs-mod-ref-dense-s1-flops-per-token
+    text: "299.9M"
+    file: docs/phase2.json
+    key: mod.runs.mod-ref-dense-s1.flops_per_token
+    fmt: ".1f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-runs-mod-ref-dense-s1-tokens
+    text: "29.98M"
+    file: docs/phase2.json
+    key: mod.runs.mod-ref-dense-s1.tokens
+    fmt: ".2f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-baselines-bal-dense-val
+    text: "4.672"
+    file: docs/phase2.json
+    key: mod.baselines.bal-dense.val
+    fmt: ".3f"
+  - id: p2g-mod-baselines-bal-dense-tok-s
+    text: "349,330"
+    file: docs/phase2.json
+    key: mod.baselines.bal-dense.tok_s
+    fmt: ",.0f"
+  - id: p2g-mod-baselines-bal-dense-peak-gib
+    text: "26.93"
+    file: docs/phase2.json
+    key: mod.baselines.bal-dense.peak_gib
+    fmt: ".2f"
+  - id: p2g-mod-baselines-bal-dense-cost-usd
+    text: "$0.111"
+    file: docs/phase2.json
+    key: mod.baselines.bal-dense.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mod-baselines-bal-bias-seq-val
+    text: "4.657"
+    file: docs/phase2.json
+    key: mod.baselines.bal-bias-seq.val
+    fmt: ".3f"
+  - id: p2g-mod-baselines-bal-bias-seq-tok-s
+    text: "103,028"
+    file: docs/phase2.json
+    key: mod.baselines.bal-bias-seq.tok_s
+    fmt: ",.0f"
+  - id: p2g-mod-baselines-bal-bias-seq-peak-gib
+    text: "55.57"
+    file: docs/phase2.json
+    key: mod.baselines.bal-bias-seq.peak_gib
+    fmt: ".2f"
+  - id: p2g-mod-baselines-bal-bias-seq-cost-usd
+    text: "$0.379"
+    file: docs/phase2.json
+    key: mod.baselines.bal-bias-seq.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mod-baselines-bal-bias-seq-s1-val
+    text: "4.685"
+    file: docs/phase2.json
+    key: mod.baselines.bal-bias-seq-s1.val
+    fmt: ".3f"
+  - id: p2g-mod-baselines-bal-bias-seq-s1-tok-s
+    text: "109,267"
+    file: docs/phase2.json
+    key: mod.baselines.bal-bias-seq-s1.tok_s
+    fmt: ",.0f"
+  - id: p2g-mod-baselines-bal-bias-seq-s1-peak-gib
+    text: "55.90"
+    file: docs/phase2.json
+    key: mod.baselines.bal-bias-seq-s1.peak_gib
+    fmt: ".2f"
+  - id: p2g-mod-baselines-bal-bias-seq-s1-cost-usd
+    text: "$0.357"
+    file: docs/phase2.json
+    key: mod.baselines.bal-bias-seq-s1.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mod-pairs-dense-fm-dval-0
+    text: "-0.282"
+    file: docs/phase2.json
+    key: mod.pairs.dense_fm.dval.0
+    fmt: "+.3f"
+  - id: p2g-mod-pairs-dense-fm-tok-s-ratio-0
+    text: "1.03×"
+    file: docs/phase2.json
+    key: mod.pairs.dense_fm.tok_s_ratio.0
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-mod-pairs-dense-fm-dval-1
+    text: "-0.282"
+    file: docs/phase2.json
+    key: mod.pairs.dense_fm.dval.1
+    fmt: "+.3f"
+  - id: p2g-mod-pairs-dense-fm-tok-s-ratio-1
+    text: "1.03×"
+    file: docs/phase2.json
+    key: mod.pairs.dense_fm.tok_s_ratio.1
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-mod-pairs-moe-fm-dval-0
+    text: "-0.470"
+    file: docs/phase2.json
+    key: mod.pairs.moe_fm.dval.0
+    fmt: "+.3f"
+  - id: p2g-mod-pairs-moe-fm-tok-s-ratio-0
+    text: "1.29×"
+    file: docs/phase2.json
+    key: mod.pairs.moe_fm.tok_s_ratio.0
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-mod-pairs-moe-fm-dval-1
+    text: "-0.253"
+    file: docs/phase2.json
+    key: mod.pairs.moe_fm.dval.1
+    fmt: "+.3f"
+  - id: p2g-mod-pairs-dense-eq-dval-0
+    text: "+0.016"
+    file: docs/phase2.json
+    key: mod.pairs.dense_eq.dval.0
+    fmt: "+.3f"
+  - id: p2g-mod-pairs-dense-eq-tok-s-ratio-0
+    text: "1.22×"
+    file: docs/phase2.json
+    key: mod.pairs.dense_eq.tok_s_ratio.0
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-mod-pairs-dense-eq-dval-1
+    text: "+0.056"
+    file: docs/phase2.json
+    key: mod.pairs.dense_eq.dval.1
+    fmt: "+.3f"
+  - id: p2g-mod-pairs-dense-eq-tok-s-ratio-1
+    text: "1.03×"
+    file: docs/phase2.json
+    key: mod.pairs.dense_eq.tok_s_ratio.1
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-mod-pairs-moe-eq-dval-0
+    text: "-0.022"
+    file: docs/phase2.json
+    key: mod.pairs.moe_eq.dval.0
+    fmt: "+.3f"
+  - id: p2g-mod-pairs-moe-eq-tok-s-ratio-0
+    text: "1.29×"
+    file: docs/phase2.json
+    key: mod.pairs.moe_eq.tok_s_ratio.0
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-mod-pairs-moe-eq-dval-1
+    text: "-0.008"
+    file: docs/phase2.json
+    key: mod.pairs.moe_eq.dval.1
+    fmt: "+.3f"
+  - id: p2g-mod-pairs-moe-eq-tok-s-ratio-1
+    text: "1.33×"
+    file: docs/phase2.json
+    key: mod.pairs.moe_eq.tok_s_ratio.1
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-mod-pairs-moe-vs-bias-dval-0
+    text: "+0.028"
+    file: docs/phase2.json
+    key: mod.pairs.moe_vs_bias.dval.0
+    fmt: "+.3f"
+  - id: p2g-mod-pairs-moe-vs-bias-dval-1
+    text: "+0.080"
+    file: docs/phase2.json
+    key: mod.pairs.moe_vs_bias.dval.1
+    fmt: "+.3f"
+  - id: p2g-mod-tokens-effect-dense-0
+    text: "0.299"
+    file: docs/phase2.json
+    key: mod.tokens_effect.dense.0
+    fmt: ".3f"
+  - id: p2g-mod-tokens-effect-dense-1
+    text: "0.337"
+    file: docs/phase2.json
+    key: mod.tokens_effect.dense.1
+    fmt: ".3f"
+  - id: p2g-mod-flops-dense-saving
+    text: "27.4%"
+    file: docs/phase2.json
+    key: mod.flops.dense.saving
+    fmt: ".1f"
+    scale: 100
+    suffix: "%"
+  - id: p2g-mod-tokens-effect-moe-0
+    text: "0.448"
+    file: docs/phase2.json
+    key: mod.tokens_effect.moe.0
+    fmt: ".3f"
+  - id: p2g-mod-tokens-effect-moe-1
+    text: "0.245"
+    file: docs/phase2.json
+    key: mod.tokens_effect.moe.1
+    fmt: ".3f"
+  - id: p2g-mod-flops-moe-saving
+    text: "27.5%"
+    file: docs/phase2.json
+    key: mod.flops.moe.saving
+    fmt: ".1f"
+    scale: 100
+    suffix: "%"
+  - id: p2g-mod-seed-gap-mod-fm-moe
+    text: "-0.174"
+    file: docs/phase2.json
+    key: mod.seed_gap.mod-fm-moe
+    fmt: "+.3f"
+  - id: p2g-mod-runs-mod-moe-c125-maxvio
+    text: "0.633"
+    file: docs/phase2.json
+    key: mod.runs.mod-moe-c125.maxvio
+    fmt: ".3f"
+  - id: p2g-mod-runs-mod-moe-c125-s1-maxvio
+    text: "0.450"
+    file: docs/phase2.json
+    key: mod.runs.mod-moe-c125-s1.maxvio
+    fmt: ".3f"
+  - id: p2g-mod-baselines-bal-bias-seq-maxvio
+    text: "0.526"
+    file: docs/phase2.json
+    key: mod.baselines.bal-bias-seq.maxvio
+    fmt: ".3f"
+  - id: p2g-mod-baselines-bal-bias-seq-s1-maxvio
+    text: "0.495"
+    file: docs/phase2.json
+    key: mod.baselines.bal-bias-seq-s1.maxvio
+    fmt: ".3f"
+  - id: p2g-mod-mod-stats-mod-c125-predictor-minus-topk
+    text: "+0.00000"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-c125.predictor_minus_topk
+    fmt: "+.5f"
+  - id: p2g-mod-mod-stats-mod-c125-predictor-frac
+    text: "11.7%"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-c125.predictor.frac
+    fmt: ".1f"
+    scale: 100
+    suffix: "%"
+  - id: p2g-mod-mod-stats-mod-c125-predictor-precision
+    text: "0.89"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-c125.predictor.precision
+    fmt: ".2f"
+  - id: p2g-mod-mod-stats-mod-c125-predictor-recall
+    text: "0.84"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-c125.predictor.recall
+    fmt: ".2f"
+  - id: p2g-mod-mod-stats-mod-c125-acc-last20
+    text: "0.954"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-c125.acc_last20
+    fmt: ".3f"
+  - id: p2g-mod-mod-stats-mod-c125-s1-predictor-minus-topk
+    text: "+0.00011"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-c125-s1.predictor_minus_topk
+    fmt: "+.5f"
+  - id: p2g-mod-mod-stats-mod-c125-s1-predictor-frac
+    text: "11.8%"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-c125-s1.predictor.frac
+    fmt: ".1f"
+    scale: 100
+    suffix: "%"
+  - id: p2g-mod-mod-stats-mod-c125-s1-predictor-precision
+    text: "0.90"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-c125-s1.predictor.precision
+    fmt: ".2f"
+  - id: p2g-mod-mod-stats-mod-c125-s1-predictor-recall
+    text: "0.85"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-c125-s1.predictor.recall
+    fmt: ".2f"
+  - id: p2g-mod-mod-stats-mod-c125-s1-acc-last20
+    text: "0.964"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-c125-s1.acc_last20
+    fmt: ".3f"
+  - id: p2g-mod-mod-stats-mod-moe-c125-predictor-minus-topk
+    text: "+0.00007"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-moe-c125.predictor_minus_topk
+    fmt: "+.5f"
+  - id: p2g-mod-mod-stats-mod-moe-c125-predictor-frac
+    text: "11.4%"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-moe-c125.predictor.frac
+    fmt: ".1f"
+    scale: 100
+    suffix: "%"
+  - id: p2g-mod-mod-stats-mod-moe-c125-predictor-precision
+    text: "0.84"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-moe-c125.predictor.precision
+    fmt: ".2f"
+  - id: p2g-mod-mod-stats-mod-moe-c125-predictor-recall
+    text: "0.76"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-moe-c125.predictor.recall
+    fmt: ".2f"
+  - id: p2g-mod-mod-stats-mod-moe-c125-acc-last20
+    text: "0.933"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-moe-c125.acc_last20
+    fmt: ".3f"
+  - id: p2g-mod-mod-stats-mod-moe-c125-s1-predictor-minus-topk
+    text: "+0.00012"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-moe-c125-s1.predictor_minus_topk
+    fmt: "+.5f"
+  - id: p2g-mod-mod-stats-mod-moe-c125-s1-predictor-frac
+    text: "11.1%"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-moe-c125-s1.predictor.frac
+    fmt: ".1f"
+    scale: 100
+    suffix: "%"
+  - id: p2g-mod-mod-stats-mod-moe-c125-s1-predictor-precision
+    text: "0.84"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-moe-c125-s1.predictor.precision
+    fmt: ".2f"
+  - id: p2g-mod-mod-stats-mod-moe-c125-s1-predictor-recall
+    text: "0.75"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-moe-c125-s1.predictor.recall
+    fmt: ".2f"
+  - id: p2g-mod-mod-stats-mod-moe-c125-s1-acc-last20
+    text: "0.937"
+    file: docs/phase2.json
+    key: mod.mod_stats.mod-moe-c125-s1.acc_last20
+    fmt: ".3f"
+  - id: p2g-mod-flops-dense-mod
+    text: "217.7M"
+    file: docs/phase2.json
+    key: mod.flops.dense.mod
+    fmt: ".1f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mod-pairs-dense-fm-tokens-ratio-0
+    text: "1.38"
+    file: docs/phase2.json
+    key: mod.pairs.dense_fm.tokens_ratio.0
+    fmt: ".2f"
+  - id: p2g-mod-pairs-moe-fm-tokens-ratio-0
+    text: "1.38"
+    file: docs/phase2.json
+    key: mod.pairs.moe_fm.tokens_ratio.0
+    fmt: ".2f"
+  - id: p2g-stablemoe-runs-stable-ctl-val
+    text: "4.707"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-ctl.val
+    fmt: ".3f"
+  - id: p2g-stablemoe-runs-stable-ctl-maxvio
+    text: "0.766"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-ctl.maxvio
+    fmt: ".3f"
+  - id: p2g-stablemoe-runs-stable-ctl-dead
+    text: "2"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-ctl.dead
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-runs-stable-ctl-tok-s
+    text: "80,508"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-ctl.tok_s
+    fmt: ",.0f"
+  - id: p2g-stablemoe-runs-stable-ctl-peak-gib
+    text: "57.59"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-ctl.peak_gib
+    fmt: ".2f"
+  - id: p2g-stablemoe-runs-stable-ctl-cost-usd
+    text: "$0.474"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-ctl.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-stablemoe-runs-stable-ctl-s1-val
+    text: "4.663"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-ctl-s1.val
+    fmt: ".3f"
+  - id: p2g-stablemoe-runs-stable-ctl-s1-maxvio
+    text: "1.432"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-ctl-s1.maxvio
+    fmt: ".3f"
+  - id: p2g-stablemoe-runs-stable-ctl-s1-dead
+    text: "2"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-ctl-s1.dead
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-runs-stable-ctl-s1-tok-s
+    text: "82,808"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-ctl-s1.tok_s
+    fmt: ",.0f"
+  - id: p2g-stablemoe-runs-stable-ctl-s1-peak-gib
+    text: "55.38"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-ctl-s1.peak_gib
+    fmt: ".2f"
+  - id: p2g-stablemoe-runs-stable-ctl-s1-cost-usd
+    text: "$0.465"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-ctl-s1.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-stablemoe-runs-stable-f6m-val
+    text: "4.668"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f6m.val
+    fmt: ".3f"
+  - id: p2g-stablemoe-runs-stable-f6m-maxvio
+    text: "3.584"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f6m.maxvio
+    fmt: ".3f"
+  - id: p2g-stablemoe-runs-stable-f6m-dead
+    text: "7"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f6m.dead
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-runs-stable-f6m-tok-s
+    text: "65,493"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f6m.tok_s
+    fmt: ",.0f"
+  - id: p2g-stablemoe-runs-stable-f6m-peak-gib
+    text: "53.73"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f6m.peak_gib
+    fmt: ".2f"
+  - id: p2g-stablemoe-runs-stable-f6m-cost-usd
+    text: "$0.738"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f6m.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-stablemoe-runs-stable-f6m-s1-val
+    text: "4.795"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f6m-s1.val
+    fmt: ".3f"
+  - id: p2g-stablemoe-runs-stable-f6m-s1-maxvio
+    text: "3.572"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f6m-s1.maxvio
+    fmt: ".3f"
+  - id: p2g-stablemoe-runs-stable-f6m-s1-dead
+    text: "0"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f6m-s1.dead
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-runs-stable-f6m-s1-tok-s
+    text: "65,431"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f6m-s1.tok_s
+    fmt: ",.0f"
+  - id: p2g-stablemoe-runs-stable-f6m-s1-peak-gib
+    text: "56.35"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f6m-s1.peak_gib
+    fmt: ".2f"
+  - id: p2g-stablemoe-runs-stable-f6m-s1-cost-usd
+    text: "$0.735"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f6m-s1.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-stablemoe-runs-stable-f15m-val
+    text: "4.653"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f15m.val
+    fmt: ".3f"
+  - id: p2g-stablemoe-runs-stable-f15m-maxvio
+    text: "2.175"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f15m.maxvio
+    fmt: ".3f"
+  - id: p2g-stablemoe-runs-stable-f15m-dead
+    text: "0"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f15m.dead
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-runs-stable-f15m-tok-s
+    text: "67,821"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f15m.tok_s
+    fmt: ",.0f"
+  - id: p2g-stablemoe-runs-stable-f15m-peak-gib
+    text: "56.88"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f15m.peak_gib
+    fmt: ".2f"
+  - id: p2g-stablemoe-runs-stable-f15m-cost-usd
+    text: "$0.559"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f15m.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-stablemoe-runs-stable-f15m-s1-val
+    text: "4.689"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f15m-s1.val
+    fmt: ".3f"
+  - id: p2g-stablemoe-runs-stable-f15m-s1-maxvio
+    text: "1.778"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f15m-s1.maxvio
+    fmt: ".3f"
+  - id: p2g-stablemoe-runs-stable-f15m-s1-dead
+    text: "0"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f15m-s1.dead
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-runs-stable-f15m-s1-tok-s
+    text: "66,113"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f15m-s1.tok_s
+    fmt: ",.0f"
+  - id: p2g-stablemoe-runs-stable-f15m-s1-peak-gib
+    text: "57.18"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f15m-s1.peak_gib
+    fmt: ".2f"
+  - id: p2g-stablemoe-runs-stable-f15m-s1-cost-usd
+    text: "$0.582"
+    file: docs/phase2.json
+    key: stablemoe.runs.stable-f15m-s1.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-stablemoe-baselines-bal-bias-val
+    text: "4.607"
+    file: docs/phase2.json
+    key: stablemoe.baselines.bal-bias.val
+    fmt: ".3f"
+  - id: p2g-stablemoe-baselines-bal-bias-maxvio
+    text: "1.215"
+    file: docs/phase2.json
+    key: stablemoe.baselines.bal-bias.maxvio
+    fmt: ".3f"
+  - id: p2g-stablemoe-baselines-bal-bias-dead
+    text: "1"
+    file: docs/phase2.json
+    key: stablemoe.baselines.bal-bias.dead
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-baselines-bal-bias-tok-s
+    text: "62,802"
+    file: docs/phase2.json
+    key: stablemoe.baselines.bal-bias.tok_s
+    fmt: ",.0f"
+  - id: p2g-stablemoe-baselines-bal-bias-peak-gib
+    text: "55.18"
+    file: docs/phase2.json
+    key: stablemoe.baselines.bal-bias.peak_gib
+    fmt: ".2f"
+  - id: p2g-stablemoe-baselines-bal-bias-cost-usd
+    text: "$0.600"
+    file: docs/phase2.json
+    key: stablemoe.baselines.bal-bias.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-stablemoe-baselines-bal-bias-s1-val
+    text: "4.597"
+    file: docs/phase2.json
+    key: stablemoe.baselines.bal-bias-s1.val
+    fmt: ".3f"
+  - id: p2g-stablemoe-baselines-bal-bias-s1-maxvio
+    text: "1.707"
+    file: docs/phase2.json
+    key: stablemoe.baselines.bal-bias-s1.maxvio
+    fmt: ".3f"
+  - id: p2g-stablemoe-baselines-bal-bias-s1-dead
+    text: "1"
+    file: docs/phase2.json
+    key: stablemoe.baselines.bal-bias-s1.dead
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-baselines-bal-bias-s1-tok-s
+    text: "75,012"
+    file: docs/phase2.json
+    key: stablemoe.baselines.bal-bias-s1.tok_s
+    fmt: ",.0f"
+  - id: p2g-stablemoe-baselines-bal-bias-s1-peak-gib
+    text: "54.32"
+    file: docs/phase2.json
+    key: stablemoe.baselines.bal-bias-s1.peak_gib
+    fmt: ".2f"
+  - id: p2g-stablemoe-baselines-bal-bias-s1-cost-usd
+    text: "$0.508"
+    file: docs/phase2.json
+    key: stablemoe.baselines.bal-bias-s1.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-stablemoe-pairs-f6m-vs-ctl-dval-0
+    text: "-0.039"
+    file: docs/phase2.json
+    key: stablemoe.pairs.f6m_vs_ctl.dval.0
+    fmt: "+.3f"
+  - id: p2g-stablemoe-pairs-f6m-vs-ctl-dval-1
+    text: "+0.133"
+    file: docs/phase2.json
+    key: stablemoe.pairs.f6m_vs_ctl.dval.1
+    fmt: "+.3f"
+  - id: p2g-stablemoe-pairs-f6m-vs-ctl-tok-s-ratio-0
+    text: "0.81×"
+    file: docs/phase2.json
+    key: stablemoe.pairs.f6m_vs_ctl.tok_s_ratio.0
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-stablemoe-pairs-f6m-vs-ctl-tok-s-ratio-1
+    text: "0.79×"
+    file: docs/phase2.json
+    key: stablemoe.pairs.f6m_vs_ctl.tok_s_ratio.1
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-stablemoe-pairs-f15m-vs-ctl-dval-0
+    text: "-0.053"
+    file: docs/phase2.json
+    key: stablemoe.pairs.f15m_vs_ctl.dval.0
+    fmt: "+.3f"
+  - id: p2g-stablemoe-pairs-f15m-vs-ctl-dval-1
+    text: "+0.027"
+    file: docs/phase2.json
+    key: stablemoe.pairs.f15m_vs_ctl.dval.1
+    fmt: "+.3f"
+  - id: p2g-stablemoe-pairs-f15m-vs-ctl-tok-s-ratio-0
+    text: "0.84×"
+    file: docs/phase2.json
+    key: stablemoe.pairs.f15m_vs_ctl.tok_s_ratio.0
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-stablemoe-pairs-f15m-vs-ctl-tok-s-ratio-1
+    text: "0.80×"
+    file: docs/phase2.json
+    key: stablemoe.pairs.f15m_vs_ctl.tok_s_ratio.1
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-stablemoe-pairs-f6m-vs-bias-dval-0
+    text: "+0.061"
+    file: docs/phase2.json
+    key: stablemoe.pairs.f6m_vs_bias.dval.0
+    fmt: "+.3f"
+  - id: p2g-stablemoe-pairs-f6m-vs-bias-dval-1
+    text: "+0.198"
+    file: docs/phase2.json
+    key: stablemoe.pairs.f6m_vs_bias.dval.1
+    fmt: "+.3f"
+  - id: p2g-stablemoe-pairs-f15m-vs-bias-dval-0
+    text: "+0.047"
+    file: docs/phase2.json
+    key: stablemoe.pairs.f15m_vs_bias.dval.0
+    fmt: "+.3f"
+  - id: p2g-stablemoe-pairs-f15m-vs-bias-dval-1
+    text: "+0.092"
+    file: docs/phase2.json
+    key: stablemoe.pairs.f15m_vs_bias.dval.1
+    fmt: "+.3f"
+  - id: p2g-stablemoe-pairs-ctl-vs-bias-dval-0
+    text: "+0.100"
+    file: docs/phase2.json
+    key: stablemoe.pairs.ctl_vs_bias.dval.0
+    fmt: "+.3f"
+  - id: p2g-stablemoe-pairs-ctl-vs-bias-dval-1
+    text: "+0.065"
+    file: docs/phase2.json
+    key: stablemoe.pairs.ctl_vs_bias.dval.1
+    fmt: "+.3f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-0-slot-arm
+    text: "0.155"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.0.slot_arm
+    fmt: ".3f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-0-slot-ctl
+    text: "0.267"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.0.slot_ctl
+    fmt: ".3f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-0-set-arm
+    text: "0.770"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.0.set_arm
+    fmt: ".3f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-0-set-ctl
+    text: "0.938"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.0.set_ctl
+    fmt: ".3f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-0-slot-arm-pre
+    text: "0.30"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.0.slot_arm_pre
+    fmt: ".2f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-0-slot-ctl-pre
+    text: "0.33"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.0.slot_ctl_pre
+    fmt: ".2f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-0-maxvio-at-freeze
+    text: "5.16"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.0.maxvio_at_freeze
+    fmt: ".2f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-0-ctl-maxvio-at-freeze
+    text: "5.38"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.0.ctl_maxvio_at_freeze
+    fmt: ".2f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-0-dead-at-freeze
+    text: "50"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.0.dead_at_freeze
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-0-ctl-dead-at-freeze
+    text: "55"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.0.ctl_dead_at_freeze
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-freeze-stable-f6m-ratio-slot-ratio-0
+    text: "1.72×"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.ratio.slot.ratio.0
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-1-slot-arm
+    text: "0.155"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.1.slot_arm
+    fmt: ".3f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-1-slot-ctl
+    text: "0.263"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.1.slot_ctl
+    fmt: ".3f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-1-set-arm
+    text: "0.767"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.1.set_arm
+    fmt: ".3f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-1-set-ctl
+    text: "0.934"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.1.set_ctl
+    fmt: ".3f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-1-slot-arm-pre
+    text: "0.33"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.1.slot_arm_pre
+    fmt: ".2f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-1-slot-ctl-pre
+    text: "0.33"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.1.slot_ctl_pre
+    fmt: ".2f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-1-maxvio-at-freeze
+    text: "5.23"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.1.maxvio_at_freeze
+    fmt: ".2f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-1-ctl-maxvio-at-freeze
+    text: "5.09"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.1.ctl_maxvio_at_freeze
+    fmt: ".2f"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-1-dead-at-freeze
+    text: "73"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.1.dead_at_freeze
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-freeze-stable-f6m-seeds-1-ctl-dead-at-freeze
+    text: "40"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.seeds.1.ctl_dead_at_freeze
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-freeze-stable-f6m-ratio-slot-ratio-1
+    text: "1.70×"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.ratio.slot.ratio.1
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-stablemoe-freeze-stable-f6m-freeze-step
+    text: "184"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f6m.freeze_step
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-freeze-stable-f15m-seeds-0-slot-arm
+    text: "0.182"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.seeds.0.slot_arm
+    fmt: ".3f"
+  - id: p2g-stablemoe-freeze-stable-f15m-seeds-0-slot-ctl
+    text: "0.256"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.seeds.0.slot_ctl
+    fmt: ".3f"
+  - id: p2g-stablemoe-freeze-stable-f15m-seeds-0-slot-arm-pre
+    text: "0.29"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.seeds.0.slot_arm_pre
+    fmt: ".2f"
+  - id: p2g-stablemoe-freeze-stable-f15m-seeds-0-slot-ctl-pre
+    text: "0.30"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.seeds.0.slot_ctl_pre
+    fmt: ".2f"
+  - id: p2g-stablemoe-freeze-stable-f15m-seeds-0-maxvio-at-freeze
+    text: "2.90"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.seeds.0.maxvio_at_freeze
+    fmt: ".2f"
+  - id: p2g-stablemoe-freeze-stable-f15m-seeds-0-dead-at-freeze
+    text: "0"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.seeds.0.dead_at_freeze
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-freeze-stable-f15m-seeds-0-ctl-dead-at-freeze
+    text: "1"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.seeds.0.ctl_dead_at_freeze
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-freeze-stable-f15m-ratio-slot-ratio-0
+    text: "1.41×"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.ratio.slot.ratio.0
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-stablemoe-freeze-stable-f15m-seeds-1-slot-arm
+    text: "0.186"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.seeds.1.slot_arm
+    fmt: ".3f"
+  - id: p2g-stablemoe-freeze-stable-f15m-seeds-1-slot-ctl
+    text: "0.253"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.seeds.1.slot_ctl
+    fmt: ".3f"
+  - id: p2g-stablemoe-freeze-stable-f15m-seeds-1-slot-arm-pre
+    text: "0.29"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.seeds.1.slot_arm_pre
+    fmt: ".2f"
+  - id: p2g-stablemoe-freeze-stable-f15m-seeds-1-slot-ctl-pre
+    text: "0.30"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.seeds.1.slot_ctl_pre
+    fmt: ".2f"
+  - id: p2g-stablemoe-freeze-stable-f15m-seeds-1-maxvio-at-freeze
+    text: "2.62"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.seeds.1.maxvio_at_freeze
+    fmt: ".2f"
+  - id: p2g-stablemoe-freeze-stable-f15m-seeds-1-dead-at-freeze
+    text: "2"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.seeds.1.dead_at_freeze
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-freeze-stable-f15m-seeds-1-ctl-dead-at-freeze
+    text: "1"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.seeds.1.ctl_dead_at_freeze
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-stablemoe-freeze-stable-f15m-ratio-slot-ratio-1
+    text: "1.36×"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.ratio.slot.ratio.1
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-stablemoe-freeze-stable-f15m-freeze-step
+    text: "458"
+    file: docs/phase2.json
+    key: stablemoe.freeze.stable-f15m.freeze_step
+    fmt: "d"
+    context: "### StableMoE router freeze (#16)"
+  - id: p2g-mtp-runs-mtp-d1-val
+    text: "4.605"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1.val
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d1-main-loss-last20
+    text: "4.699"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1.main_loss_last20
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d1-head-loss
+    text: "4.742"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1.head_loss
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d1-maxvio
+    text: "1.681"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1.maxvio
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d1-dead
+    text: "5"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1.dead
+    fmt: "d"
+    context: "### Multi-token prediction (#16)"
+  - id: p2g-mtp-runs-mtp-d1-tok-s
+    text: "83,012"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1.tok_s
+    fmt: ",.0f"
+  - id: p2g-mtp-runs-mtp-d1-peak-gib
+    text: "57.12"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1.peak_gib
+    fmt: ".2f"
+  - id: p2g-mtp-runs-mtp-d1-cost-usd
+    text: "$0.456"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mtp-runs-mtp-d1-s1-val
+    text: "4.613"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-s1.val
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d1-s1-main-loss-last20
+    text: "4.701"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-s1.main_loss_last20
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d1-s1-head-loss
+    text: "4.746"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-s1.head_loss
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d1-s1-maxvio
+    text: "1.536"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-s1.maxvio
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d1-s1-dead
+    text: "1"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-s1.dead
+    fmt: "d"
+    context: "### Multi-token prediction (#16)"
+  - id: p2g-mtp-runs-mtp-d1-s1-tok-s
+    text: "83,466"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-s1.tok_s
+    fmt: ",.0f"
+  - id: p2g-mtp-runs-mtp-d1-s1-peak-gib
+    text: "57.12"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-s1.peak_gib
+    fmt: ".2f"
+  - id: p2g-mtp-runs-mtp-d1-s1-cost-usd
+    text: "$0.457"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-s1.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mtp-runs-mtp-d2-val
+    text: "4.667"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d2.val
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d2-main-loss-last20
+    text: "4.762"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d2.main_loss_last20
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d2-head-loss
+    text: "4.809"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d2.head_loss
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d2-maxvio
+    text: "1.006"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d2.maxvio
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d2-dead
+    text: "1"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d2.dead
+    fmt: "d"
+    context: "### Multi-token prediction (#16)"
+  - id: p2g-mtp-runs-mtp-d2-tok-s
+    text: "75,056"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d2.tok_s
+    fmt: ",.0f"
+  - id: p2g-mtp-runs-mtp-d2-peak-gib
+    text: "56.30"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d2.peak_gib
+    fmt: ".2f"
+  - id: p2g-mtp-runs-mtp-d2-cost-usd
+    text: "$0.497"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d2.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mtp-runs-mtp-d2-s1-val
+    text: "4.594"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d2-s1.val
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d2-s1-main-loss-last20
+    text: "4.685"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d2-s1.main_loss_last20
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d2-s1-head-loss
+    text: "4.782"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d2-s1.head_loss
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d2-s1-maxvio
+    text: "1.291"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d2-s1.maxvio
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d2-s1-dead
+    text: "1"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d2-s1.dead
+    fmt: "d"
+    context: "### Multi-token prediction (#16)"
+  - id: p2g-mtp-runs-mtp-d2-s1-tok-s
+    text: "69,642"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d2-s1.tok_s
+    fmt: ",.0f"
+  - id: p2g-mtp-runs-mtp-d2-s1-peak-gib
+    text: "55.20"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d2-s1.peak_gib
+    fmt: ".2f"
+  - id: p2g-mtp-runs-mtp-d2-s1-cost-usd
+    text: "$0.538"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d2-s1.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mtp-runs-mtp-d1-w01-val
+    text: "4.642"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-w01.val
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d1-w01-main-loss-last20
+    text: "4.739"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-w01.main_loss_last20
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d1-w01-head-loss
+    text: "4.816"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-w01.head_loss
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d1-w01-maxvio
+    text: "1.296"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-w01.maxvio
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d1-w01-dead
+    text: "2"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-w01.dead
+    fmt: "d"
+    context: "### Multi-token prediction (#16)"
+  - id: p2g-mtp-runs-mtp-d1-w01-tok-s
+    text: "59,292"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-w01.tok_s
+    fmt: ",.0f"
+  - id: p2g-mtp-runs-mtp-d1-w01-peak-gib
+    text: "55.70"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-w01.peak_gib
+    fmt: ".2f"
+  - id: p2g-mtp-runs-mtp-d1-w01-cost-usd
+    text: "$0.638"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-w01.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mtp-runs-mtp-d1-w01-s1-val
+    text: "4.596"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-w01-s1.val
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d1-w01-s1-main-loss-last20
+    text: "4.687"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-w01-s1.main_loss_last20
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d1-w01-s1-head-loss
+    text: "4.812"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-w01-s1.head_loss
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d1-w01-s1-maxvio
+    text: "1.035"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-w01-s1.maxvio
+    fmt: ".3f"
+  - id: p2g-mtp-runs-mtp-d1-w01-s1-dead
+    text: "1"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-w01-s1.dead
+    fmt: "d"
+    context: "### Multi-token prediction (#16)"
+  - id: p2g-mtp-runs-mtp-d1-w01-s1-tok-s
+    text: "63,762"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-w01-s1.tok_s
+    fmt: ",.0f"
+  - id: p2g-mtp-runs-mtp-d1-w01-s1-peak-gib
+    text: "58.89"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-w01-s1.peak_gib
+    fmt: ".2f"
+  - id: p2g-mtp-runs-mtp-d1-w01-s1-cost-usd
+    text: "$0.592"
+    file: docs/phase2.json
+    key: mtp.runs.mtp-d1-w01-s1.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mtp-baselines-stable-ctl-val
+    text: "4.707"
+    file: docs/phase2.json
+    key: mtp.baselines.stable-ctl.val
+    fmt: ".3f"
+  - id: p2g-mtp-baselines-stable-ctl-maxvio
+    text: "0.766"
+    file: docs/phase2.json
+    key: mtp.baselines.stable-ctl.maxvio
+    fmt: ".3f"
+  - id: p2g-mtp-baselines-stable-ctl-dead
+    text: "2"
+    file: docs/phase2.json
+    key: mtp.baselines.stable-ctl.dead
+    fmt: "d"
+    context: "### Multi-token prediction (#16)"
+  - id: p2g-mtp-baselines-stable-ctl-tok-s
+    text: "80,508"
+    file: docs/phase2.json
+    key: mtp.baselines.stable-ctl.tok_s
+    fmt: ",.0f"
+  - id: p2g-mtp-baselines-stable-ctl-peak-gib
+    text: "57.59"
+    file: docs/phase2.json
+    key: mtp.baselines.stable-ctl.peak_gib
+    fmt: ".2f"
+  - id: p2g-mtp-baselines-stable-ctl-cost-usd
+    text: "$0.474"
+    file: docs/phase2.json
+    key: mtp.baselines.stable-ctl.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mtp-baselines-stable-ctl-s1-val
+    text: "4.663"
+    file: docs/phase2.json
+    key: mtp.baselines.stable-ctl-s1.val
+    fmt: ".3f"
+  - id: p2g-mtp-baselines-stable-ctl-s1-maxvio
+    text: "1.432"
+    file: docs/phase2.json
+    key: mtp.baselines.stable-ctl-s1.maxvio
+    fmt: ".3f"
+  - id: p2g-mtp-baselines-stable-ctl-s1-dead
+    text: "2"
+    file: docs/phase2.json
+    key: mtp.baselines.stable-ctl-s1.dead
+    fmt: "d"
+    context: "### Multi-token prediction (#16)"
+  - id: p2g-mtp-baselines-stable-ctl-s1-tok-s
+    text: "82,808"
+    file: docs/phase2.json
+    key: mtp.baselines.stable-ctl-s1.tok_s
+    fmt: ",.0f"
+  - id: p2g-mtp-baselines-stable-ctl-s1-peak-gib
+    text: "55.38"
+    file: docs/phase2.json
+    key: mtp.baselines.stable-ctl-s1.peak_gib
+    fmt: ".2f"
+  - id: p2g-mtp-baselines-stable-ctl-s1-cost-usd
+    text: "$0.465"
+    file: docs/phase2.json
+    key: mtp.baselines.stable-ctl-s1.cost_usd
+    fmt: ".3f"
+    prefix: "$"
+  - id: p2g-mtp-pairs-mtp-d1-vs-ctl-dval-0
+    text: "-0.102"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d1_vs_ctl.dval.0
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-mtp-d1-vs-ctl-tok-s-ratio-0
+    text: "1.03×"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d1_vs_ctl.tok_s_ratio.0
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-mtp-pairs-mtp-d1-vs-ctl-dval-1
+    text: "-0.049"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d1_vs_ctl.dval.1
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-mtp-d1-vs-ctl-tok-s-ratio-1
+    text: "1.01×"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d1_vs_ctl.tok_s_ratio.1
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-mtp-pairs-mtp-d1-vs-bias-dval-0
+    text: "-0.002"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d1_vs_bias.dval.0
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-mtp-d1-vs-bias-dval-1
+    text: "+0.016"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d1_vs_bias.dval.1
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-mtp-d2-vs-ctl-dval-0
+    text: "-0.039"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d2_vs_ctl.dval.0
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-mtp-d2-vs-ctl-tok-s-ratio-0
+    text: "0.93×"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d2_vs_ctl.tok_s_ratio.0
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-mtp-pairs-mtp-d2-vs-ctl-dval-1
+    text: "-0.068"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d2_vs_ctl.dval.1
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-mtp-d2-vs-ctl-tok-s-ratio-1
+    text: "0.84×"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d2_vs_ctl.tok_s_ratio.1
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-mtp-pairs-mtp-d2-vs-bias-dval-0
+    text: "+0.061"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d2_vs_bias.dval.0
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-mtp-d2-vs-bias-dval-1
+    text: "-0.003"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d2_vs_bias.dval.1
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-mtp-d2-vs-bias-tok-s-ratio-1
+    text: "0.93×"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d2_vs_bias.tok_s_ratio.1
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-mtp-pairs-mtp-d1-w01-vs-ctl-dval-0
+    text: "-0.065"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d1-w01_vs_ctl.dval.0
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-mtp-d1-w01-vs-ctl-tok-s-ratio-0
+    text: "0.74×"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d1-w01_vs_ctl.tok_s_ratio.0
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-mtp-pairs-mtp-d1-w01-vs-ctl-dval-1
+    text: "-0.067"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d1-w01_vs_ctl.dval.1
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-mtp-d1-w01-vs-ctl-tok-s-ratio-1
+    text: "0.77×"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d1-w01_vs_ctl.tok_s_ratio.1
+    fmt: ".2f"
+    suffix: "×"
+  - id: p2g-mtp-pairs-mtp-d1-w01-vs-bias-dval-0
+    text: "+0.035"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d1-w01_vs_bias.dval.0
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-mtp-d1-w01-vs-bias-dval-1
+    text: "-0.002"
+    file: docs/phase2.json
+    key: mtp.pairs.mtp-d1-w01_vs_bias.dval.1
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-d2-vs-d1-dval-0
+    text: "+0.062"
+    file: docs/phase2.json
+    key: mtp.pairs.d2_vs_d1.dval.0
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-d2-vs-d1-dval-1
+    text: "-0.019"
+    file: docs/phase2.json
+    key: mtp.pairs.d2_vs_d1.dval.1
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-w01-vs-d1-dval-0
+    text: "+0.037"
+    file: docs/phase2.json
+    key: mtp.pairs.w01_vs_d1.dval.0
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-w01-vs-d1-dval-1
+    text: "-0.017"
+    file: docs/phase2.json
+    key: mtp.pairs.w01_vs_d1.dval.1
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-ctl-vs-bias-dval-0
+    text: "+0.100"
+    file: docs/phase2.json
+    key: mtp.pairs.ctl_vs_bias.dval.0
+    fmt: "+.3f"
+  - id: p2g-mtp-pairs-ctl-vs-bias-dval-1
+    text: "+0.065"
+    file: docs/phase2.json
+    key: mtp.pairs.ctl_vs_bias.dval.1
+    fmt: "+.3f"
+  - id: p2g-mtp-flops-arms-mtp-d1
+    text: "473.3M"
+    file: docs/phase2.json
+    key: mtp.flops.arms.mtp-d1
+    fmt: ".1f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mtp-flops-increase-mtp-d1
+    text: "+56.9%"
+    file: docs/phase2.json
+    key: mtp.flops.increase.mtp-d1
+    fmt: ".1f"
+    scale: 100
+    prefix: "+"
+    suffix: "%"
+  - id: p2g-mtp-flops-arms-mtp-d2
+    text: "645.0M"
+    file: docs/phase2.json
+    key: mtp.flops.arms.mtp-d2
+    fmt: ".1f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mtp-flops-increase-mtp-d2
+    text: "+113.8%"
+    file: docs/phase2.json
+    key: mtp.flops.increase.mtp-d2
+    fmt: ".1f"
+    scale: 100
+    prefix: "+"
+    suffix: "%"
+  - id: p2g-mtp-flops-arms-mtp-d1-w01
+    text: "473.3M"
+    file: docs/phase2.json
+    key: mtp.flops.arms.mtp-d1-w01
+    fmt: ".1f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-mtp-flops-increase-mtp-d1-w01
+    text: "+56.9%"
+    file: docs/phase2.json
+    key: mtp.flops.increase.mtp-d1-w01
+    fmt: ".1f"
+    scale: 100
+    prefix: "+"
+    suffix: "%"
+  - id: p2g-mtp-flops-ctl
+    text: "301.7M"
+    file: docs/phase2.json
+    key: mtp.flops.ctl
+    fmt: ".1f"
+    scale: 0.000001
+    suffix: "M"
+  - id: p2g-all-runs-cost
+    text: "$61.12"
+    glob: results/full/run_*.json
+    agg: sum
+    key: cost_usd
+    fmt: ".2f"
+    prefix: "$"
+  - id: p2g-noise-sigma-wave2-30m
+    text: "0.043"
+    file: docs/phase2.json
+    key: noise.sigma_wave2_30m
+    fmt: ".3f"

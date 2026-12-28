@@ -1,0 +1,21 @@
+[mod-moe-c125-s1] 915 steps x 32,768 tok from clock 0M | ffn=moe E=64 k=8 h=128 | params total 140.2M active 41.1M | NVIDIA H100 80GB HBM3
+[mod-moe-c125-s1]    1.5M  train 7.5020  val 7.5331 maxvio 5.74 dead 88  37,988 tok/s
+[mod-moe-c125-s1]    3.0M  train 6.8916  val 6.8764 maxvio 4.53 dead 96  39,575 tok/s
+[mod-moe-c125-s1]    4.5M  train 6.5676  val 6.4987 maxvio 3.45 dead 19  50,320 tok/s
+[mod-moe-c125-s1]    6.0M  train 6.2139  val 6.2420 maxvio 2.85 dead 5  61,652 tok/s
+[mod-moe-c125-s1]    7.5M  train 6.0288  val 6.0253 maxvio 2.30 dead 1  71,404 tok/s
+[mod-moe-c125-s1]    9.0M  train 5.8182  val 5.8377 maxvio 2.04 dead 0  80,032 tok/s
+[mod-moe-c125-s1]   10.5M  train 5.6463  val 5.6904 maxvio 1.75 dead 0  87,732 tok/s
+[mod-moe-c125-s1]   12.0M  train 5.5174  val 5.5959 maxvio 1.48 dead 0  94,632 tok/s
+[mod-moe-c125-s1]   13.5M  train 5.4161  val 5.4765 maxvio 1.22 dead 0  100,786 tok/s
+[mod-moe-c125-s1]   15.0M  train 5.3297  val 5.3906 maxvio 1.03 dead 0  106,622 tok/s
+[mod-moe-c125-s1]   16.5M  train 5.2753  val 5.3127 maxvio 0.91 dead 0  111,989 tok/s
+[mod-moe-c125-s1]   18.0M  train 5.1551  val 5.2380 maxvio 0.76 dead 0  116,929 tok/s
+[mod-moe-c125-s1]   19.5M  train 5.1415  val 5.1625 maxvio 0.68 dead 0  121,455 tok/s
+[mod-moe-c125-s1]   21.0M  train 5.0344  val 5.0902 maxvio 0.63 dead 0  125,543 tok/s
+[mod-moe-c125-s1]   22.5M  train 4.9857  val 5.0215 maxvio 0.66 dead 0  129,430 tok/s
+[mod-moe-c125-s1]   24.0M  train 4.9288  val 4.9676 maxvio 0.61 dead 0  133,030 tok/s
+[mod-moe-c125-s1]   25.5M  train 4.8962  val 4.9148 maxvio 0.59 dead 0  136,410 tok/s
+[mod-moe-c125-s1]   27.0M  train 4.7800  val 4.8310 maxvio 0.48 dead 0  139,528 tok/s
+[mod-moe-c125-s1]   28.5M  train 4.6852  val 4.7442 maxvio 0.37 dead 0  142,534 tok/s
+[mod-moe-c125-s1] done: val 4.6773 | 145,333 tok/s | peak 42.60 GiB | 317s | $0.348
