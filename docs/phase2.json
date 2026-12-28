@@ -4874,6 +4874,102 @@
   ],
   "sigma_with_wave": 0.030482,
   "n30_with_wave": 34,
+  "wave2_pairs": [
+   {
+    "name": "mod-c125",
+    "val": [
+     4.688515,
+     4.716075
+    ],
+    "d": 0.02756,
+    "tokens_m": 29.98
+   },
+   {
+    "name": "mod-fm-dense",
+    "val": [
+     4.970934,
+     4.997654
+    ],
+    "d": 0.02672,
+    "tokens_m": 21.76
+   },
+   {
+    "name": "mod-fm-moe",
+    "val": [
+     5.104818,
+     4.93033
+    ],
+    "d": -0.174488,
+    "tokens_m": 21.69
+   },
+   {
+    "name": "mod-moe-c125",
+    "val": [
+     4.634855,
+     4.67732
+    ],
+    "d": 0.042465,
+    "tokens_m": 29.98
+   },
+   {
+    "name": "mtp-d1",
+    "val": [
+     4.604704,
+     4.613347
+    ],
+    "d": 0.008643,
+    "tokens_m": 29.98
+   },
+   {
+    "name": "mtp-d1-w01",
+    "val": [
+     4.641971,
+     4.595919
+    ],
+    "d": -0.046052,
+    "tokens_m": 29.98
+   },
+   {
+    "name": "mtp-d2",
+    "val": [
+     4.667188,
+     4.594449
+    ],
+    "d": -0.07274,
+    "tokens_m": 29.98
+   },
+   {
+    "name": "stable-ctl",
+    "val": [
+     4.706688,
+     4.66279
+    ],
+    "d": -0.043897,
+    "tokens_m": 29.98
+   },
+   {
+    "name": "stable-f15m",
+    "val": [
+     4.653409,
+     4.689388
+    ],
+    "d": 0.035978,
+    "tokens_m": 29.98
+   },
+   {
+    "name": "stable-f6m",
+    "val": [
+     4.667919,
+     4.795451
+    ],
+    "d": 0.127532,
+    "tokens_m": 29.98
+   }
+  ],
+  "sigma_wave2_30m": 0.042965,
+  "n30_wave2": 8,
+  "sigma_with_all_waves": 0.033223,
+  "n30_with_all_waves": 42,
   "logged_usd_per_run_h100_30m_with_wave": 0.351979,
   "logged_runs_h100_30m_with_wave": 76,
   "pairs": [
@@ -6670,6 +6766,2906 @@
   "checkpoints_local": false,
   "seed_noise_sd": 0.028998
  },
+ "mod": {
+  "runs": {
+   "mod-c125": {
+    "name": "mod-c125",
+    "val": 4.688515,
+    "val_raw": 4.688515242189169,
+    "train": 4.63267,
+    "val_train_gap": 0.055845,
+    "maxvio": null,
+    "dead": null,
+    "tok_s": 424625.514209,
+    "peak_gib": 24.472283,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.128401,
+    "wall_s": 117.02349,
+    "train_time_s": 70.223948,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 0,
+    "flops_per_token": 217665828.0,
+    "flops_per_token_train": 217665828.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "mod-c125-s1": {
+    "name": "mod-c125-s1",
+    "val": 4.716075,
+    "val_raw": 4.716074977070093,
+    "train": 4.66126,
+    "val_train_gap": 0.054815,
+    "maxvio": null,
+    "dead": null,
+    "tok_s": 425113.293095,
+    "peak_gib": 24.472283,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.129224,
+    "wall_s": 117.773636,
+    "train_time_s": 70.143372,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 1,
+    "flops_per_token": 217665828.0,
+    "flops_per_token_train": 217665828.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "mod-moe-c125": {
+    "name": "mod-moe-c125",
+    "val": 4.634855,
+    "val_raw": 4.63485462218523,
+    "train": 4.578323,
+    "val_train_gap": 0.056532,
+    "maxvio": 0.632988,
+    "dead": 0,
+    "tok_s": 132563.37498,
+    "peak_gib": 42.816739,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.38267,
+    "wall_s": 348.762697,
+    "train_time_s": 224.940561,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 0,
+    "flops_per_token": 218661156.0,
+    "flops_per_token_train": 218661156.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "mod-moe-c125-s1": {
+    "name": "mod-moe-c125-s1",
+    "val": 4.67732,
+    "val_raw": 4.677319820970297,
+    "train": 4.62258,
+    "val_train_gap": 0.05474,
+    "maxvio": 0.450489,
+    "dead": 0,
+    "tok_s": 145333.417068,
+    "peak_gib": 42.595551,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.347972,
+    "wall_s": 317.138842,
+    "train_time_s": 205.175662,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 1,
+    "flops_per_token": 218661156.0,
+    "flops_per_token_train": 218661156.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "mod-fm-dense": {
+    "name": "mod-fm-dense",
+    "val": 4.970934,
+    "val_raw": 4.970934338867664,
+    "train": 4.951267,
+    "val_train_gap": 0.019668,
+    "maxvio": null,
+    "dead": null,
+    "tok_s": 411587.266957,
+    "peak_gib": 26.929084,
+    "gpu": "NVIDIA H200",
+    "cost_usd": 0.087677,
+    "wall_s": 63.254078,
+    "train_time_s": 52.465452,
+    "tokens": 21757952,
+    "steps": 664,
+    "seed": 0,
+    "flops_per_token": 299925504.0,
+    "flops_per_token_train": 299925504.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "mod-fm-dense-s1": {
+    "name": "mod-fm-dense-s1",
+    "val": 4.997654,
+    "val_raw": 4.997654248028994,
+    "train": 4.98063,
+    "val_train_gap": 0.017024,
+    "maxvio": null,
+    "dead": null,
+    "tok_s": 412227.185657,
+    "peak_gib": 26.929084,
+    "gpu": "NVIDIA H200",
+    "cost_usd": 0.087665,
+    "wall_s": 63.245347,
+    "train_time_s": 52.384008,
+    "tokens": 21757952,
+    "steps": 664,
+    "seed": 1,
+    "flops_per_token": 299925504.0,
+    "flops_per_token_train": 299925504.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "mod-fm-moe": {
+    "name": "mod-fm-moe",
+    "val": 5.104818,
+    "val_raw": 5.10481821000576,
+    "train": 5.103097,
+    "val_train_gap": 0.001722,
+    "maxvio": 0.628302,
+    "dead": 0,
+    "tok_s": 102652.566919,
+    "peak_gib": 55.056622,
+    "gpu": "NVIDIA H200",
+    "cost_usd": 0.34577,
+    "wall_s": 249.452991,
+    "train_time_s": 209.722724,
+    "tokens": 21692416,
+    "steps": 662,
+    "seed": 0,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "mod-fm-moe-s1": {
+    "name": "mod-fm-moe-s1",
+    "val": 4.93033,
+    "val_raw": 4.930330194532871,
+    "train": 4.92585,
+    "val_train_gap": 0.00448,
+    "maxvio": 0.764509,
+    "dead": 0,
+    "tok_s": 86922.781059,
+    "peak_gib": 54.201207,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.322502,
+    "wall_s": 293.925725,
+    "train_time_s": 247.674726,
+    "tokens": 21692416,
+    "steps": 662,
+    "seed": 1,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "mod-ref-dense-s1": {
+    "name": "mod-ref-dense-s1",
+    "val": 4.660278,
+    "val_raw": 4.660277884453535,
+    "train": 4.605747,
+    "val_train_gap": 0.05453,
+    "maxvio": null,
+    "dead": null,
+    "tok_s": 413456.945967,
+    "peak_gib": 26.929084,
+    "gpu": "NVIDIA H200",
+    "cost_usd": 0.118618,
+    "wall_s": 85.575753,
+    "train_time_s": 72.120883,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 1,
+    "flops_per_token": 299925504.0,
+    "flops_per_token_train": 299925504.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   }
+  },
+  "baselines": {
+   "bal-dense": {
+    "name": "bal-dense",
+    "val": 4.672396,
+    "val_raw": 4.672396346926689,
+    "train": 4.616515,
+    "val_train_gap": 0.055881,
+    "maxvio": null,
+    "dead": null,
+    "tok_s": 349329.875507,
+    "peak_gib": 26.929084,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.110633,
+    "wall_s": 100.830139,
+    "train_time_s": 85.360234,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 0,
+    "flops_per_token": 299925504.0,
+    "flops_per_token_train": 299925504.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "bal-bias-seq": {
+    "name": "bal-bias-seq",
+    "val": 4.656885,
+    "val_raw": 4.656885270029306,
+    "train": 4.601612,
+    "val_train_gap": 0.055273,
+    "maxvio": 0.5263,
+    "dead": 0,
+    "tok_s": 103028.187589,
+    "peak_gib": 55.574938,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.379499,
+    "wall_s": 345.872174,
+    "train_time_s": 289.424484,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 0,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "bal-bias-seq-s1": {
+    "name": "bal-bias-seq-s1",
+    "val": 4.685219,
+    "val_raw": 4.685218989849091,
+    "train": 4.630203,
+    "val_train_gap": 0.055016,
+    "maxvio": 0.494797,
+    "dead": 0,
+    "tok_s": 109267.105167,
+    "peak_gib": 55.899179,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.357034,
+    "wall_s": 325.397838,
+    "train_time_s": 272.898966,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 1,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "bal-bias": {
+    "name": "bal-bias",
+    "val": 4.606686,
+    "val_raw": 4.606686096638441,
+    "train": 4.550573,
+    "val_train_gap": 0.056114,
+    "maxvio": 1.215156,
+    "dead": 1,
+    "tok_s": 62802.295016,
+    "peak_gib": 55.184,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.600452,
+    "wall_s": 547.247804,
+    "train_time_s": 474.805578,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 0,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "bal-bias-s1": {
+    "name": "bal-bias-s1",
+    "val": 4.597447,
+    "val_raw": 4.597446821630001,
+    "train": 4.543857,
+    "val_train_gap": 0.053589,
+    "maxvio": 1.706697,
+    "dead": 1,
+    "tok_s": 75011.635735,
+    "peak_gib": 54.317984,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.508464,
+    "wall_s": 463.41011,
+    "train_time_s": 397.523394,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 1,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   }
+  },
+  "mod_stats": {
+   "mod-c125": {
+    "predictor": {
+     "val": 4.68852,
+     "frac": 0.11726244290669759,
+     "precision": 0.8920460492948474,
+     "recall": 0.8369922637939453
+    },
+    "threshold": {
+     "val": 4.68851,
+     "frac": 0.1449415683746338,
+     "precision": 0.8350100662429406,
+     "recall": 0.9566421508789062
+    },
+    "topk": {
+     "val": 4.68852,
+     "frac": null,
+     "precision": null,
+     "recall": null
+    },
+    "acc_last20": 0.953517,
+    "bce_last20": 0.110078,
+    "mod_blocks": 6,
+    "capacity": 0.125,
+    "every": 2,
+    "predictor_minus_topk": 0.0,
+    "threshold_minus_topk": -1e-05
+   },
+   "mod-c125-s1": {
+    "predictor": {
+     "val": 4.71607,
+     "frac": 0.11834494272867839,
+     "precision": 0.8998646765448512,
+     "recall": 0.8534514109293619
+    },
+    "threshold": {
+     "val": 4.71594,
+     "frac": 0.1263554890950521,
+     "precision": 0.9016798570112914,
+     "recall": 0.9090086619059244
+    },
+    "topk": {
+     "val": 4.71596,
+     "frac": null,
+     "precision": null,
+     "recall": null
+    },
+    "acc_last20": 0.963887,
+    "bce_last20": 0.08739,
+    "mod_blocks": 6,
+    "capacity": 0.125,
+    "every": 2,
+    "predictor_minus_topk": 0.00011,
+    "threshold_minus_topk": -2e-05
+   },
+   "mod-moe-c125": {
+    "predictor": {
+     "val": 4.63485,
+     "frac": 0.11375117301940918,
+     "precision": 0.8419869936257918,
+     "recall": 0.7628459930419922
+    },
+    "threshold": {
+     "val": 4.63483,
+     "frac": 0.1520852247873942,
+     "precision": 0.7943585249223492,
+     "recall": 0.9603780110677084
+    },
+    "topk": {
+     "val": 4.63478,
+     "frac": null,
+     "precision": null,
+     "recall": null
+    },
+    "acc_last20": 0.933272,
+    "bce_last20": 0.156558,
+    "mod_blocks": 6,
+    "capacity": 0.125,
+    "every": 2,
+    "predictor_minus_topk": 7e-05,
+    "threshold_minus_topk": 5e-05
+   },
+   "mod-moe-c125-s1": {
+    "predictor": {
+     "val": 4.67732,
+     "frac": 0.11135117212931316,
+     "precision": 0.8408481654093553,
+     "recall": 0.7501252492268881
+    },
+    "threshold": {
+     "val": 4.67718,
+     "frac": 0.1364145278930664,
+     "precision": 0.8514995416083692,
+     "recall": 0.9169241587320963
+    },
+    "topk": {
+     "val": 4.6772,
+     "frac": null,
+     "precision": null,
+     "recall": null
+    },
+    "acc_last20": 0.93662,
+    "bce_last20": 0.151741,
+    "mod_blocks": 6,
+    "capacity": 0.125,
+    "every": 2,
+    "predictor_minus_topk": 0.00012,
+    "threshold_minus_topk": -2e-05
+   }
+  },
+  "pairs": {
+   "dense_fm": {
+    "id": "dense_fm",
+    "arm": [
+     "mod-c125",
+     "mod-c125-s1"
+    ],
+    "base": [
+     "mod-fm-dense",
+     "mod-fm-dense-s1"
+    ],
+    "dval": [
+     -0.282419,
+     -0.281579
+    ],
+    "loss_verdict": "wins",
+    "dval_mean": -0.281999,
+    "same_gpu": [
+     false,
+     false
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H200"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H200"
+     ]
+    ],
+    "tok_s_ratio": [
+     1.031678,
+     1.03126
+    ],
+    "peak_gib_ratio": [
+     0.908768,
+     0.908768
+    ],
+    "flops_ratio": [
+     0.725733,
+     0.725733
+    ],
+    "tokens_ratio": [
+     1.378012,
+     1.378012
+    ],
+    "time_ratio": [
+     1.33848,
+     1.339023
+    ]
+   },
+   "moe_fm": {
+    "id": "moe_fm",
+    "arm": [
+     "mod-moe-c125",
+     "mod-moe-c125-s1"
+    ],
+    "base": [
+     "mod-fm-moe",
+     "mod-fm-moe-s1"
+    ],
+    "dval": [
+     -0.469964,
+     -0.25301
+    ],
+    "loss_verdict": "wins",
+    "dval_mean": -0.361487,
+    "same_gpu": [
+     false,
+     true
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H200"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     1.291379,
+     1.671983
+    ],
+    "peak_gib_ratio": [
+     0.777686,
+     0.785878
+    ],
+    "flops_ratio": [
+     0.724776,
+     0.724776
+    ],
+    "tokens_ratio": [
+     1.382175,
+     1.382175
+    ],
+    "time_ratio": [
+     1.072562,
+     0.828408
+    ],
+    "maxvio": {
+     "ratio": [
+      0.992597,
+      1.697065
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      1.0,
+      1.0
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      true,
+      true
+     ]
+    }
+   },
+   "dense_eq": {
+    "id": "dense_eq",
+    "arm": [
+     "mod-c125",
+     "mod-c125-s1"
+    ],
+    "base": [
+     "bal-dense",
+     "mod-ref-dense-s1"
+    ],
+    "dval": [
+     0.016119,
+     0.055797
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": 0.035958,
+    "same_gpu": [
+     true,
+     false
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H200"
+     ]
+    ],
+    "tok_s_ratio": [
+     1.215543,
+     1.028192
+    ],
+    "peak_gib_ratio": [
+     0.908768,
+     0.908768
+    ],
+    "flops_ratio": [
+     0.725733,
+     0.725733
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     0.822678,
+     0.972581
+    ]
+   },
+   "moe_eq": {
+    "id": "moe_eq",
+    "arm": [
+     "mod-moe-c125",
+     "mod-moe-c125-s1"
+    ],
+    "base": [
+     "bal-bias-seq",
+     "bal-bias-seq-s1"
+    ],
+    "dval": [
+     -0.022031,
+     -0.007899
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": -0.014965,
+    "same_gpu": [
+     true,
+     true
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     1.286671,
+     1.330075
+    ],
+    "peak_gib_ratio": [
+     0.770433,
+     0.762007
+    ],
+    "flops_ratio": [
+     0.724776,
+     0.724776
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     0.777199,
+     0.751837
+    ],
+    "maxvio": {
+     "ratio": [
+      0.831453,
+      1.098355
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      1.0,
+      1.0
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      true,
+      true
+     ]
+    }
+   },
+   "moe_vs_bias": {
+    "id": "moe_vs_bias",
+    "arm": [
+     "mod-moe-c125",
+     "mod-moe-c125-s1"
+    ],
+    "base": [
+     "bal-bias",
+     "bal-bias-s1"
+    ],
+    "dval": [
+     0.028169,
+     0.079873
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": 0.054021,
+    "same_gpu": [
+     true,
+     true
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     2.110805,
+     1.937478
+    ],
+    "peak_gib_ratio": [
+     0.77589,
+     0.784189
+    ],
+    "flops_ratio": [
+     0.724776,
+     0.724776
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     0.473753,
+     0.516135
+    ],
+    "maxvio": {
+     "ratio": [
+      1.919714,
+      3.788543
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      null,
+      null
+     ],
+     "counts": true,
+     "direction": "lower",
+     "arm_zero": [
+      true,
+      true
+     ]
+    }
+   }
+  },
+  "tokens_effect": {
+   "dense": [
+    0.298538,
+    0.337376
+   ],
+   "moe": [
+    0.447933,
+    0.245111
+   ]
+  },
+  "flops": {
+   "dense": {
+    "base": 299925504.0,
+    "mod": 217665828.0,
+    "ratio": 0.725733,
+    "saving": 0.274267
+   },
+   "moe": {
+    "base": 301694976.0,
+    "mod": 218661156.0,
+    "ratio": 0.724776,
+    "saving": 0.275224
+   }
+  },
+  "seed_gap": {
+   "mod-c125": 0.02756,
+   "mod-moe-c125": 0.042465,
+   "mod-fm-dense": 0.02672,
+   "mod-fm-moe": -0.174488,
+   "bal-bias-seq": 0.028334
+  },
+  "gpus": [
+   "NVIDIA H100 80GB HBM3",
+   "NVIDIA H200"
+  ],
+  "h200_runs": [
+   "mod-fm-dense",
+   "mod-fm-dense-s1",
+   "mod-fm-moe",
+   "mod-ref-dense-s1"
+  ],
+  "not_run": [
+   "throughput on an expert-parallel layout",
+   "a capacity other than 12.5%",
+   "MoD in every block",
+   "wall-clock time to a target loss on one host"
+  ],
+  "seed_noise_sd": 0.028998
+ },
+ "stablemoe": {
+  "runs": {
+   "stable-ctl": {
+    "name": "stable-ctl",
+    "val": 4.706688,
+    "val_raw": 4.70668750628829,
+    "train": 4.654032,
+    "val_train_gap": 0.052655,
+    "maxvio": 0.766131,
+    "dead": 2,
+    "tok_s": 80508.375822,
+    "peak_gib": 57.590255,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.474183,
+    "wall_s": 432.166924,
+    "train_time_s": 370.382332,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 0,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "stable-ctl-s1": {
+    "name": "stable-ctl-s1",
+    "val": 4.66279,
+    "val_raw": 4.6627903915941715,
+    "train": 4.608132,
+    "val_train_gap": 0.054658,
+    "maxvio": 1.431732,
+    "dead": 2,
+    "tok_s": 82807.976005,
+    "peak_gib": 55.376632,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.465287,
+    "wall_s": 424.059294,
+    "train_time_s": 360.096713,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 1,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "stable-f6m": {
+    "name": "stable-f6m",
+    "val": 4.667919,
+    "val_raw": 4.667918708175421,
+    "train": 4.613747,
+    "val_train_gap": 0.054171,
+    "maxvio": 3.583776,
+    "dead": 7,
+    "tok_s": 65492.514285,
+    "peak_gib": 53.725738,
+    "gpu": "NVIDIA H200",
+    "cost_usd": 0.73776,
+    "wall_s": 532.251802,
+    "train_time_s": 455.302111,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 0,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "stable-f6m-s1": {
+    "name": "stable-f6m-s1",
+    "val": 4.795451,
+    "val_raw": 4.7954511642456055,
+    "train": 4.73817,
+    "val_train_gap": 0.057281,
+    "maxvio": 3.572012,
+    "dead": 0,
+    "tok_s": 65430.891115,
+    "peak_gib": 56.350694,
+    "gpu": "NVIDIA H200",
+    "cost_usd": 0.734855,
+    "wall_s": 530.155858,
+    "train_time_s": 455.730917,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 1,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "stable-f15m": {
+    "name": "stable-f15m",
+    "val": 4.653409,
+    "val_raw": 4.653409261256456,
+    "train": 4.597293,
+    "val_train_gap": 0.056117,
+    "maxvio": 2.175453,
+    "dead": 0,
+    "tok_s": 67820.895859,
+    "peak_gib": 56.879318,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.559178,
+    "wall_s": 509.631025,
+    "train_time_s": 439.670984,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 0,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "stable-f15m-s1": {
+    "name": "stable-f15m-s1",
+    "val": 4.689388,
+    "val_raw": 4.689387675374746,
+    "train": 4.633763,
+    "val_train_gap": 0.055625,
+    "maxvio": 1.778242,
+    "dead": 0,
+    "tok_s": 66112.964821,
+    "peak_gib": 57.179617,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.58205,
+    "wall_s": 530.475624,
+    "train_time_s": 451.029236,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 1,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   }
+  },
+  "baselines": {
+   "bal-bias": {
+    "name": "bal-bias",
+    "val": 4.606686,
+    "val_raw": 4.606686096638441,
+    "train": 4.550573,
+    "val_train_gap": 0.056114,
+    "maxvio": 1.215156,
+    "dead": 1,
+    "tok_s": 62802.295016,
+    "peak_gib": 55.184,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.600452,
+    "wall_s": 547.247804,
+    "train_time_s": 474.805578,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 0,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "bal-bias-s1": {
+    "name": "bal-bias-s1",
+    "val": 4.597447,
+    "val_raw": 4.597446821630001,
+    "train": 4.543857,
+    "val_train_gap": 0.053589,
+    "maxvio": 1.706697,
+    "dead": 1,
+    "tok_s": 75011.635735,
+    "peak_gib": 54.317984,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.508464,
+    "wall_s": 463.41011,
+    "train_time_s": 397.523394,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 1,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   }
+  },
+  "churn": {
+   "stable-ctl": {
+    "tokens": [
+     1507328,
+     3014656,
+     4521984,
+     6029312,
+     7503872,
+     9011200,
+     10518528,
+     12025856,
+     13500416,
+     15007744,
+     16515072,
+     18022400,
+     19529728,
+     21004288,
+     22511616,
+     24018944,
+     25526272,
+     27000832,
+     28508160,
+     29982720
+    ],
+    "set": [
+     1.0,
+     0.996267,
+     0.956451,
+     0.928248,
+     0.922922,
+     0.932897,
+     0.941584,
+     0.953607,
+     0.965536,
+     0.978867,
+     0.980208,
+     0.97724,
+     0.973988,
+     0.96944,
+     0.964244,
+     0.959162,
+     0.953404,
+     0.93375,
+     0.872286,
+     0.734116
+    ],
+    "slot": [
+     0.869739,
+     0.436353,
+     0.303303,
+     0.245278,
+     0.242413,
+     0.257852,
+     0.273427,
+     0.290587,
+     0.311545,
+     0.328855,
+     0.325166,
+     0.322948,
+     0.304298,
+     0.285631,
+     0.273714,
+     0.264126,
+     0.254636,
+     0.227117,
+     0.180673,
+     0.122954
+    ]
+   },
+   "stable-ctl-s1": {
+    "tokens": [
+     1507328,
+     3014656,
+     4521984,
+     6029312,
+     7503872,
+     9011200,
+     10518528,
+     12025856,
+     13500416,
+     15007744,
+     16515072,
+     18022400,
+     19529728,
+     21004288,
+     22511616,
+     24018944,
+     25526272,
+     27000832,
+     28508160,
+     29982720
+    ],
+    "set": [
+     1.0,
+     0.999959,
+     0.956568,
+     0.922713,
+     0.898026,
+     0.916179,
+     0.940323,
+     0.960583,
+     0.965448,
+     0.974528,
+     0.973445,
+     0.976048,
+     0.972427,
+     0.967515,
+     0.958907,
+     0.952928,
+     0.954937,
+     0.929427,
+     0.868479,
+     0.731017
+    ],
+    "slot": [
+     0.860573,
+     0.443507,
+     0.302842,
+     0.250171,
+     0.231281,
+     0.245524,
+     0.270418,
+     0.298125,
+     0.316453,
+     0.32184,
+     0.31804,
+     0.311658,
+     0.300272,
+     0.28271,
+     0.267453,
+     0.254147,
+     0.262689,
+     0.231497,
+     0.179608,
+     0.12266
+    ]
+   },
+   "stable-f6m": {
+    "tokens": [
+     1507328,
+     3014656,
+     4521984,
+     6029312,
+     7503872,
+     9011200,
+     10518528,
+     12025856,
+     13500416,
+     15007744,
+     16515072,
+     18022400,
+     19529728,
+     21004288,
+     22511616,
+     24018944,
+     25526272,
+     27000832,
+     28508160,
+     29982720
+    ],
+    "set": [
+     1.0,
+     0.985214,
+     0.918538,
+     0.910692,
+     0.73883,
+     0.739482,
+     0.738474,
+     0.763764,
+     0.773859,
+     0.767364,
+     0.788284,
+     0.791432,
+     0.804957,
+     0.808503,
+     0.81102,
+     0.820129,
+     0.820903,
+     0.804403,
+     0.741293,
+     0.603551
+    ],
+    "slot": [
+     0.852454,
+     0.40662,
+     0.259811,
+     0.244353,
+     0.14544,
+     0.145833,
+     0.143447,
+     0.1542,
+     0.159767,
+     0.152876,
+     0.162415,
+     0.16531,
+     0.169312,
+     0.171452,
+     0.171707,
+     0.172912,
+     0.173836,
+     0.162398,
+     0.135074,
+     0.094895
+    ]
+   },
+   "stable-f6m-s1": {
+    "tokens": [
+     1507328,
+     3014656,
+     4521984,
+     6029312,
+     7503872,
+     9011200,
+     10518528,
+     12025856,
+     13500416,
+     15007744,
+     16515072,
+     18022400,
+     19529728,
+     21004288,
+     22511616,
+     24018944,
+     25526272,
+     27000832,
+     28508160,
+     29982720
+    ],
+    "set": [
+     1.0,
+     1.0,
+     0.962693,
+     0.921478,
+     0.758206,
+     0.754032,
+     0.758973,
+     0.764953,
+     0.760432,
+     0.756236,
+     0.770146,
+     0.791683,
+     0.796026,
+     0.799995,
+     0.800698,
+     0.808253,
+     0.810445,
+     0.795705,
+     0.737652,
+     0.6065
+    ],
+    "slot": [
+     0.86391,
+     0.475691,
+     0.278699,
+     0.249234,
+     0.155037,
+     0.149583,
+     0.150262,
+     0.15528,
+     0.149956,
+     0.151908,
+     0.156487,
+     0.162817,
+     0.166728,
+     0.16856,
+     0.169556,
+     0.171193,
+     0.171026,
+     0.164536,
+     0.137445,
+     0.097483
+    ]
+   },
+   "stable-f15m": {
+    "tokens": [
+     1507328,
+     3014656,
+     4521984,
+     6029312,
+     7503872,
+     9011200,
+     10518528,
+     12025856,
+     13500416,
+     15007744,
+     16515072,
+     18022400,
+     19529728,
+     21004288,
+     22511616,
+     24018944,
+     25526272,
+     27000832,
+     28508160,
+     29982720
+    ],
+    "set": [
+     1.0,
+     0.999995,
+     0.971974,
+     0.938078,
+     0.924038,
+     0.920944,
+     0.9358,
+     0.954782,
+     0.95955,
+     0.965642,
+     0.872508,
+     0.865738,
+     0.875508,
+     0.871779,
+     0.867392,
+     0.870137,
+     0.884143,
+     0.858413,
+     0.782939,
+     0.642553
+    ],
+    "slot": [
+     0.856603,
+     0.405338,
+     0.278871,
+     0.250723,
+     0.241249,
+     0.239941,
+     0.262758,
+     0.291869,
+     0.301007,
+     0.301326,
+     0.199092,
+     0.194642,
+     0.202253,
+     0.196924,
+     0.195693,
+     0.196302,
+     0.203664,
+     0.183483,
+     0.147371,
+     0.10277
+    ]
+   },
+   "stable-f15m-s1": {
+    "tokens": [
+     1507328,
+     3014656,
+     4521984,
+     6029312,
+     7503872,
+     9011200,
+     10518528,
+     12025856,
+     13500416,
+     15007744,
+     16515072,
+     18022400,
+     19529728,
+     21004288,
+     22511616,
+     24018944,
+     25526272,
+     27000832,
+     28508160,
+     29982720
+    ],
+    "set": [
+     1.0,
+     0.99793,
+     0.943318,
+     0.923458,
+     0.912075,
+     0.926647,
+     0.943965,
+     0.953573,
+     0.963364,
+     0.973149,
+     0.884257,
+     0.88443,
+     0.889273,
+     0.891038,
+     0.889115,
+     0.887833,
+     0.890097,
+     0.864792,
+     0.809937,
+     0.657628
+    ],
+    "slot": [
+     0.859044,
+     0.379656,
+     0.284086,
+     0.255959,
+     0.247445,
+     0.258767,
+     0.274723,
+     0.293062,
+     0.305023,
+     0.31885,
+     0.201522,
+     0.202827,
+     0.205272,
+     0.204521,
+     0.203757,
+     0.200247,
+     0.199954,
+     0.182037,
+     0.153296,
+     0.104398
+    ]
+   }
+  },
+  "tokens_per_step": 32768,
+  "pairs": {
+   "f6m_vs_ctl": {
+    "id": "f6m_vs_ctl",
+    "arm": [
+     "stable-f6m",
+     "stable-f6m-s1"
+    ],
+    "base": [
+     "stable-ctl",
+     "stable-ctl-s1"
+    ],
+    "dval": [
+     -0.038769,
+     0.132661
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": 0.046946,
+    "same_gpu": [
+     false,
+     false
+    ],
+    "gpus": [
+     [
+      "NVIDIA H200",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H200",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     0.813487,
+     0.790152
+    ],
+    "peak_gib_ratio": [
+     0.932896,
+     1.01759
+    ],
+    "flops_ratio": [
+     1.0,
+     1.0
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     1.229276,
+     1.265579
+    ],
+    "maxvio": {
+     "ratio": [
+      0.213778,
+      0.400819
+     ],
+     "counts": true,
+     "direction": "higher",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      0.285714,
+      null
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      true
+     ]
+    }
+   },
+   "f15m_vs_ctl": {
+    "id": "f15m_vs_ctl",
+    "arm": [
+     "stable-f15m",
+     "stable-f15m-s1"
+    ],
+    "base": [
+     "stable-ctl",
+     "stable-ctl-s1"
+    ],
+    "dval": [
+     -0.053278,
+     0.026597
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": -0.01334,
+    "same_gpu": [
+     true,
+     true
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     0.842408,
+     0.798389
+    ],
+    "peak_gib_ratio": [
+     0.987655,
+     1.032559
+    ],
+    "flops_ratio": [
+     1.0,
+     1.0
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     1.187073,
+     1.252523
+    ],
+    "maxvio": {
+     "ratio": [
+      0.352171,
+      0.805139
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      null,
+      null
+     ],
+     "counts": true,
+     "direction": "lower",
+     "arm_zero": [
+      true,
+      true
+     ]
+    }
+   },
+   "f6m_vs_bias": {
+    "id": "f6m_vs_bias",
+    "arm": [
+     "stable-f6m",
+     "stable-f6m-s1"
+    ],
+    "base": [
+     "bal-bias",
+     "bal-bias-s1"
+    ],
+    "dval": [
+     0.061233,
+     0.198004
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": 0.129618,
+    "same_gpu": [
+     false,
+     false
+    ],
+    "gpus": [
+     [
+      "NVIDIA H200",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H200",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     1.042836,
+     0.872277
+    ],
+    "peak_gib_ratio": [
+     0.973575,
+     1.037422
+    ],
+    "flops_ratio": [
+     1.0,
+     1.0
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     0.958923,
+     1.146425
+    ],
+    "maxvio": {
+     "ratio": [
+      0.339071,
+      0.477797
+     ],
+     "counts": true,
+     "direction": "higher",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      0.142857,
+      null
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      true
+     ]
+    }
+   },
+   "f15m_vs_bias": {
+    "id": "f15m_vs_bias",
+    "arm": [
+     "stable-f15m",
+     "stable-f15m-s1"
+    ],
+    "base": [
+     "bal-bias",
+     "bal-bias-s1"
+    ],
+    "dval": [
+     0.046723,
+     0.091941
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": 0.069332,
+    "same_gpu": [
+     true,
+     true
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     1.079911,
+     0.881369
+    ],
+    "peak_gib_ratio": [
+     1.030721,
+     1.052683
+    ],
+    "flops_ratio": [
+     1.0,
+     1.0
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     0.926002,
+     1.134598
+    ],
+    "maxvio": {
+     "ratio": [
+      0.558576,
+      0.959766
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      null,
+      null
+     ],
+     "counts": true,
+     "direction": "lower",
+     "arm_zero": [
+      true,
+      true
+     ]
+    }
+   },
+   "ctl_vs_bias": {
+    "id": "ctl_vs_bias",
+    "arm": [
+     "stable-ctl",
+     "stable-ctl-s1"
+    ],
+    "base": [
+     "bal-bias",
+     "bal-bias-s1"
+    ],
+    "dval": [
+     0.100001,
+     0.065344
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": 0.082673,
+    "same_gpu": [
+     true,
+     true
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     1.281934,
+     1.103935
+    ],
+    "peak_gib_ratio": [
+     1.043604,
+     1.01949
+    ],
+    "flops_ratio": [
+     1.0,
+     1.0
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     0.780072,
+     0.90585
+    ],
+    "maxvio": {
+     "ratio": [
+      1.586094,
+      1.192051
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      0.5,
+      0.5
+     ],
+     "counts": true,
+     "direction": "higher",
+     "arm_zero": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "freeze": {
+   "stable-f6m": {
+    "freeze_tokens": 6000000,
+    "freeze_step": 184,
+    "first_frozen_token": 6029312,
+    "seeds": [
+     {
+      "post_probes": 16,
+      "first_post_token": 7503872,
+      "slot_arm": 0.155055,
+      "slot_ctl": 0.266621,
+      "set_arm": 0.769765,
+      "set_ctl": 0.938328,
+      "slot_arm_first": 0.14544,
+      "slot_ctl_first": 0.242413,
+      "slot_arm_last3": 0.154611,
+      "slot_ctl_last3": 0.229836,
+      "slot_arm_pre": 0.303595,
+      "slot_ctl_pre": 0.328311,
+      "maxvio_at_freeze": 5.16299,
+      "dead_at_freeze": 50,
+      "ctl_maxvio_at_freeze": 5.37869,
+      "ctl_dead_at_freeze": 55
+     },
+     {
+      "post_probes": 16,
+      "first_post_token": 7503872,
+      "slot_arm": 0.154866,
+      "slot_ctl": 0.263398,
+      "set_arm": 0.766871,
+      "set_ctl": 0.933764,
+      "slot_arm_first": 0.155037,
+      "slot_ctl_first": 0.231281,
+      "slot_arm_last3": 0.154257,
+      "slot_ctl_last3": 0.228681,
+      "slot_arm_pre": 0.334541,
+      "slot_ctl_pre": 0.332173,
+      "maxvio_at_freeze": 5.23355,
+      "dead_at_freeze": 73,
+      "ctl_maxvio_at_freeze": 5.09009,
+      "ctl_dead_at_freeze": 40
+     }
+    ],
+    "ratio": {
+     "slot": {
+      "ratio": [
+       1.719525,
+       1.700812
+      ],
+      "counts": false
+     },
+     "set": {
+      "ratio": [
+       1.21898,
+       1.217629
+      ],
+      "counts": false
+     },
+     "slot_first": {
+      "ratio": [
+       1.666756,
+       1.491779
+      ],
+      "counts": false
+     },
+     "slot_last3": {
+      "ratio": [
+       1.486544,
+       1.482468
+      ],
+      "counts": false
+     }
+    }
+   },
+   "stable-f15m": {
+    "freeze_tokens": 15000000,
+    "freeze_step": 458,
+    "first_frozen_token": 15007744,
+    "seeds": [
+     {
+      "post_probes": 10,
+      "first_post_token": 16515072,
+      "slot_arm": 0.182219,
+      "slot_ctl": 0.256126,
+      "set_arm": 0.839111,
+      "set_ctl": 0.931784,
+      "slot_arm_first": 0.199092,
+      "slot_ctl_first": 0.325166,
+      "slot_arm_last3": 0.175172,
+      "slot_ctl_last3": 0.229836,
+      "slot_arm_pre": 0.285898,
+      "slot_ctl_pre": 0.298846,
+      "maxvio_at_freeze": 2.90398,
+      "dead_at_freeze": 0,
+      "ctl_maxvio_at_freeze": 2.6864,
+      "ctl_dead_at_freeze": 1
+     },
+     {
+      "post_probes": 10,
+      "first_post_token": 16515072,
+      "slot_arm": 0.185783,
+      "slot_ctl": 0.253073,
+      "set_arm": 0.85484,
+      "set_ctl": 0.928513,
+      "slot_arm_first": 0.201522,
+      "slot_ctl_first": 0.31804,
+      "slot_arm_last3": 0.178316,
+      "slot_ctl_last3": 0.228681,
+      "slot_arm_pre": 0.290841,
+      "slot_ctl_pre": 0.297796,
+      "maxvio_at_freeze": 2.62045,
+      "dead_at_freeze": 2,
+      "ctl_maxvio_at_freeze": 2.33284,
+      "ctl_dead_at_freeze": 1
+     }
+    ],
+    "ratio": {
+     "slot": {
+      "ratio": [
+       1.405594,
+       1.362197
+      ],
+      "counts": false
+     },
+     "set": {
+      "ratio": [
+       1.110442,
+       1.086183
+      ],
+      "counts": false
+     },
+     "slot_first": {
+      "ratio": [
+       1.633245,
+       1.57819
+      ],
+      "counts": false
+     },
+     "slot_last3": {
+      "ratio": [
+       1.312059,
+       1.282448
+      ],
+      "counts": false
+     }
+    }
+   }
+  },
+  "seed_gap": {
+   "stable-ctl": -0.043898,
+   "stable-f6m": 0.127532,
+   "stable-f15m": 0.035979,
+   "bal-bias": -0.009239
+  },
+  "gpus": [
+   "NVIDIA H100 80GB HBM3",
+   "NVIDIA H200"
+  ],
+  "h200_runs": [
+   "stable-f6m",
+   "stable-f6m-s1"
+  ],
+  "not_run": [
+   "StableMoE stage 1 (distilled word-embedding router)",
+   "a distilled-router stage 2",
+   "a freeze with the sign bias left trainable (router_freeze_bias False)"
+  ],
+  "seed_noise_sd": 0.028998
+ },
+ "mtp": {
+  "runs": {
+   "mtp-d1": {
+    "name": "mtp-d1",
+    "val": 4.604704,
+    "val_raw": 4.604703672230244,
+    "train": 4.551473,
+    "val_train_gap": 0.053231,
+    "maxvio": 1.680553,
+    "dead": 5,
+    "tok_s": 83012.077597,
+    "peak_gib": 57.118398,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.455695,
+    "wall_s": 415.316557,
+    "train_time_s": 359.211344,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 0,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 473333760.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128",
+    "head_loss": 4.742371,
+    "main_loss_last20": 4.698887,
+    "head_minus_main": 0.043484,
+    "mtp_params": 2066304
+   },
+   "mtp-d1-s1": {
+    "name": "mtp-d1-s1",
+    "val": 4.613347,
+    "val_raw": 4.613346636295319,
+    "train": 4.557225,
+    "val_train_gap": 0.056122,
+    "maxvio": 1.536475,
+    "dead": 1,
+    "tok_s": 83466.220755,
+    "peak_gib": 57.11704,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.457487,
+    "wall_s": 416.949774,
+    "train_time_s": 357.256861,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 1,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 473333760.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128",
+    "head_loss": 4.745851,
+    "main_loss_last20": 4.700604,
+    "head_minus_main": 0.045247,
+    "mtp_params": 2066304
+   },
+   "mtp-d2": {
+    "name": "mtp-d2",
+    "val": 4.667188,
+    "val_raw": 4.667188499122858,
+    "train": 4.611947,
+    "val_train_gap": 0.055241,
+    "maxvio": 1.006463,
+    "dead": 1,
+    "tok_s": 75055.752518,
+    "peak_gib": 56.296408,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.496954,
+    "wall_s": 452.920058,
+    "train_time_s": 397.289735,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 0,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 644972544.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128",
+    "head_loss": 4.809101,
+    "main_loss_last20": 4.761591,
+    "head_minus_main": 0.04751,
+    "mtp_params": 4132608
+   },
+   "mtp-d2-s1": {
+    "name": "mtp-d2-s1",
+    "val": 4.594449,
+    "val_raw": 4.594448510557413,
+    "train": 4.541538,
+    "val_train_gap": 0.052911,
+    "maxvio": 1.29078,
+    "dead": 1,
+    "tok_s": 69642.198655,
+    "peak_gib": 55.204948,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.537959,
+    "wall_s": 490.291732,
+    "train_time_s": 428.172582,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 1,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 644972544.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128",
+    "head_loss": 4.782288,
+    "main_loss_last20": 4.685442,
+    "head_minus_main": 0.096846,
+    "mtp_params": 4132608
+   },
+   "mtp-d1-w01": {
+    "name": "mtp-d1-w01",
+    "val": 4.641971,
+    "val_raw": 4.641971230506897,
+    "train": 4.58842,
+    "val_train_gap": 0.053551,
+    "maxvio": 1.296448,
+    "dead": 2,
+    "tok_s": 59291.690132,
+    "peak_gib": 55.695988,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.637675,
+    "wall_s": 581.171861,
+    "train_time_s": 502.918367,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 0,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 473333760.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128",
+    "head_loss": 4.81606,
+    "main_loss_last20": 4.738774,
+    "head_minus_main": 0.077286,
+    "mtp_params": 2066304
+   },
+   "mtp-d1-w01-s1": {
+    "name": "mtp-d1-w01-s1",
+    "val": 4.595919,
+    "val_raw": 4.595919232815504,
+    "train": 4.54145,
+    "val_train_gap": 0.054469,
+    "maxvio": 1.035225,
+    "dead": 1,
+    "tok_s": 63761.726609,
+    "peak_gib": 58.890079,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.592145,
+    "wall_s": 539.676098,
+    "train_time_s": 467.661112,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 1,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 473333760.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128",
+    "head_loss": 4.812056,
+    "main_loss_last20": 4.686732,
+    "head_minus_main": 0.125324,
+    "mtp_params": 2066304
+   }
+  },
+  "baselines": {
+   "stable-ctl": {
+    "name": "stable-ctl",
+    "val": 4.706688,
+    "val_raw": 4.70668750628829,
+    "train": 4.654032,
+    "val_train_gap": 0.052655,
+    "maxvio": 0.766131,
+    "dead": 2,
+    "tok_s": 80508.375822,
+    "peak_gib": 57.590255,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.474183,
+    "wall_s": 432.166924,
+    "train_time_s": 370.382332,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 0,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "stable-ctl-s1": {
+    "name": "stable-ctl-s1",
+    "val": 4.66279,
+    "val_raw": 4.6627903915941715,
+    "train": 4.608132,
+    "val_train_gap": 0.054658,
+    "maxvio": 1.431732,
+    "dead": 2,
+    "tok_s": 82807.976005,
+    "peak_gib": 55.376632,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.465287,
+    "wall_s": 424.059294,
+    "train_time_s": 360.096713,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 1,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "bal-bias": {
+    "name": "bal-bias",
+    "val": 4.606686,
+    "val_raw": 4.606686096638441,
+    "train": 4.550573,
+    "val_train_gap": 0.056114,
+    "maxvio": 1.215156,
+    "dead": 1,
+    "tok_s": 62802.295016,
+    "peak_gib": 55.184,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.600452,
+    "wall_s": 547.247804,
+    "train_time_s": 474.805578,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 0,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   },
+   "bal-bias-s1": {
+    "name": "bal-bias-s1",
+    "val": 4.597447,
+    "val_raw": 4.597446821630001,
+    "train": 4.543857,
+    "val_train_gap": 0.053589,
+    "maxvio": 1.706697,
+    "dead": 1,
+    "tok_s": 75011.635735,
+    "peak_gib": 54.317984,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "cost_usd": 0.508464,
+    "wall_s": 463.41011,
+    "train_time_s": 397.523394,
+    "tokens": 29982720,
+    "steps": 915,
+    "seed": 1,
+    "flops_per_token": 301694976.0,
+    "flops_per_token_train": 301694976.0,
+    "diverged": false,
+    "torch": "2.8.0+cu128"
+   }
+  },
+  "pairs": {
+   "mtp-d1_vs_ctl": {
+    "id": "mtp-d1_vs_ctl",
+    "arm": [
+     "mtp-d1",
+     "mtp-d1-s1"
+    ],
+    "base": [
+     "stable-ctl",
+     "stable-ctl-s1"
+    ],
+    "dval": [
+     -0.101984,
+     -0.049444
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": -0.075714,
+    "same_gpu": [
+     true,
+     true
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     1.031099,
+     1.007949
+    ],
+    "peak_gib_ratio": [
+     0.991807,
+     1.031429
+    ],
+    "flops_ratio": [
+     1.568915,
+     1.568915
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     0.969839,
+     0.992114
+    ],
+    "maxvio": {
+     "ratio": [
+      0.45588,
+      0.931829
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      0.4,
+      2.0
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    }
+   },
+   "mtp-d1_vs_bias": {
+    "id": "mtp-d1_vs_bias",
+    "arm": [
+     "mtp-d1",
+     "mtp-d1-s1"
+    ],
+    "base": [
+     "bal-bias",
+     "bal-bias-s1"
+    ],
+    "dval": [
+     -0.001982,
+     0.0159
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": 0.006959,
+    "same_gpu": [
+     true,
+     true
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     1.3218,
+     1.11271
+    ],
+    "peak_gib_ratio": [
+     1.035054,
+     1.051531
+    ],
+    "flops_ratio": [
+     1.568915,
+     1.568915
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     0.756544,
+     0.898707
+    ],
+    "maxvio": {
+     "ratio": [
+      0.723069,
+      1.110787
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      0.2,
+      1.0
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    }
+   },
+   "mtp-d2_vs_ctl": {
+    "id": "mtp-d2_vs_ctl",
+    "arm": [
+     "mtp-d2",
+     "mtp-d2-s1"
+    ],
+    "base": [
+     "stable-ctl",
+     "stable-ctl-s1"
+    ],
+    "dval": [
+     -0.039499,
+     -0.068342
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": -0.05392,
+    "same_gpu": [
+     true,
+     true
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     0.932273,
+     0.841008
+    ],
+    "peak_gib_ratio": [
+     0.977534,
+     0.9969
+    ],
+    "flops_ratio": [
+     2.13783,
+     2.13783
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     1.072648,
+     1.189049
+    ],
+    "maxvio": {
+     "ratio": [
+      0.761211,
+      1.109199
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      2.0,
+      2.0
+     ],
+     "counts": true,
+     "direction": "lower",
+     "arm_zero": [
+      false,
+      false
+     ]
+    }
+   },
+   "mtp-d2_vs_bias": {
+    "id": "mtp-d2_vs_bias",
+    "arm": [
+     "mtp-d2",
+     "mtp-d2-s1"
+    ],
+    "base": [
+     "bal-bias",
+     "bal-bias-s1"
+    ],
+    "dval": [
+     0.060502,
+     -0.002998
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": 0.028752,
+    "same_gpu": [
+     true,
+     true
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     1.195112,
+     0.928419
+    ],
+    "peak_gib_ratio": [
+     1.020158,
+     1.016329
+    ],
+    "flops_ratio": [
+     2.13783,
+     2.13783
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     0.836742,
+     1.0771
+    ],
+    "maxvio": {
+     "ratio": [
+      1.207353,
+      1.322221
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      1.0,
+      1.0
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    }
+   },
+   "mtp-d1-w01_vs_ctl": {
+    "id": "mtp-d1-w01_vs_ctl",
+    "arm": [
+     "mtp-d1-w01",
+     "mtp-d1-w01-s1"
+    ],
+    "base": [
+     "stable-ctl",
+     "stable-ctl-s1"
+    ],
+    "dval": [
+     -0.064716,
+     -0.066871
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": -0.065794,
+    "same_gpu": [
+     true,
+     true
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     0.736466,
+     0.769995
+    ],
+    "peak_gib_ratio": [
+     0.967108,
+     1.063446
+    ],
+    "flops_ratio": [
+     1.568915,
+     1.568915
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     1.357836,
+     1.29871
+    ],
+    "maxvio": {
+     "ratio": [
+      0.590946,
+      1.383015
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      1.0,
+      2.0
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    }
+   },
+   "mtp-d1-w01_vs_bias": {
+    "id": "mtp-d1-w01_vs_bias",
+    "arm": [
+     "mtp-d1-w01",
+     "mtp-d1-w01-s1"
+    ],
+    "base": [
+     "bal-bias",
+     "bal-bias-s1"
+    ],
+    "dval": [
+     0.035285,
+     -0.001528
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": 0.016878,
+    "same_gpu": [
+     true,
+     true
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     0.944101,
+     0.850024
+    ],
+    "peak_gib_ratio": [
+     1.009278,
+     1.084173
+    ],
+    "flops_ratio": [
+     1.568915,
+     1.568915
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     1.059209,
+     1.176437
+    ],
+    "maxvio": {
+     "ratio": [
+      0.937296,
+      1.648624
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      0.5,
+      1.0
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    }
+   },
+   "d2_vs_d1": {
+    "id": "d2_vs_d1",
+    "arm": [
+     "mtp-d2",
+     "mtp-d2-s1"
+    ],
+    "base": [
+     "mtp-d1",
+     "mtp-d1-s1"
+    ],
+    "dval": [
+     0.062485,
+     -0.018898
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": 0.021794,
+    "same_gpu": [
+     true,
+     true
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     0.904155,
+     0.834376
+    ],
+    "peak_gib_ratio": [
+     0.985609,
+     0.966523
+    ],
+    "flops_ratio": [
+     1.362617,
+     1.362617
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     1.106006,
+     1.198501
+    ],
+    "maxvio": {
+     "ratio": [
+      1.669761,
+      1.190346
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      5.0,
+      1.0
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    }
+   },
+   "w01_vs_d1": {
+    "id": "w01_vs_d1",
+    "arm": [
+     "mtp-d1-w01",
+     "mtp-d1-w01-s1"
+    ],
+    "base": [
+     "mtp-d1",
+     "mtp-d1-s1"
+    ],
+    "dval": [
+     0.037268,
+     -0.017427
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": 0.009921,
+    "same_gpu": [
+     true,
+     true
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     0.714254,
+     0.763923
+    ],
+    "peak_gib_ratio": [
+     0.975097,
+     1.031042
+    ],
+    "flops_ratio": [
+     1.0,
+     1.0
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     1.400063,
+     1.309033
+    ],
+    "maxvio": {
+     "ratio": [
+      1.296275,
+      1.484194
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      2.5,
+      1.0
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    }
+   },
+   "ctl_vs_bias": {
+    "id": "ctl_vs_bias",
+    "arm": [
+     "stable-ctl",
+     "stable-ctl-s1"
+    ],
+    "base": [
+     "bal-bias",
+     "bal-bias-s1"
+    ],
+    "dval": [
+     0.100001,
+     0.065344
+    ],
+    "loss_verdict": "inconclusive",
+    "dval_mean": 0.082673,
+    "same_gpu": [
+     true,
+     true
+    ],
+    "gpus": [
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ],
+     [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA H100 80GB HBM3"
+     ]
+    ],
+    "tok_s_ratio": [
+     1.281934,
+     1.103935
+    ],
+    "peak_gib_ratio": [
+     1.043604,
+     1.01949
+    ],
+    "flops_ratio": [
+     1.0,
+     1.0
+    ],
+    "tokens_ratio": [
+     1.0,
+     1.0
+    ],
+    "time_ratio": [
+     0.780072,
+     0.90585
+    ],
+    "maxvio": {
+     "ratio": [
+      1.586094,
+      1.192051
+     ],
+     "counts": false,
+     "direction": "none",
+     "arm_zero": [
+      false,
+      false
+     ]
+    },
+    "dead": {
+     "ratio": [
+      0.5,
+      0.5
+     ],
+     "counts": true,
+     "direction": "higher",
+     "arm_zero": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "seed_gap": {
+   "mtp-d1": 0.008643,
+   "mtp-d2": -0.072739,
+   "mtp-d1-w01": -0.046052
+  },
+  "flops": {
+   "ctl": 301694976.0,
+   "arms": {
+    "mtp-d1": 473333760.0,
+    "mtp-d2": 644972544.0,
+    "mtp-d1-w01": 473333760.0
+   },
+   "ratio": {
+    "mtp-d1": 1.568915,
+    "mtp-d2": 2.13783,
+    "mtp-d1-w01": 1.568915
+   },
+   "increase": {
+    "mtp-d1": 0.568915,
+    "mtp-d2": 1.13783,
+    "mtp-d1-w01": 0.568915
+   }
+  },
+  "all_below_ctl": true,
+  "gpus": [
+   "NVIDIA H100 80GB HBM3"
+  ],
+  "h200_runs": [],
+  "not_run": [
+   "using the extra head for speculative decoding",
+   "depth above 2",
+   "the heads on a larger model"
+  ],
+  "seed_noise_sd": 0.028998
+ },
  "cost": {
   "runs": 51,
   "cost_usd": 17.161323,
@@ -6772,6 +9768,54 @@
    "h200_rate": 4.99,
    "h200_cost_at_rate": 0.0,
    "cost_with_h200_at_rate": 1.532546
+  },
+  "mod": {
+   "runs": 9,
+   "cost_usd": 1.950499,
+   "gpu_hours": 0.460042,
+   "h200_runs": 4,
+   "h200_wall_s": 461.528169,
+   "h200_cost_logged": 0.63973,
+   "h200_logged_rate": 4.990005,
+   "h200_rate": 4.99,
+   "h200_cost_at_rate": 0.639729,
+   "cost_with_h200_at_rate": 1.950498
+  },
+  "stablemoe": {
+   "runs": 6,
+   "cost_usd": 3.553313,
+   "gpu_hours": 0.821872,
+   "h200_runs": 2,
+   "h200_wall_s": 1062.40766,
+   "h200_cost_logged": 1.472615,
+   "h200_logged_rate": 4.99,
+   "h200_rate": 4.99,
+   "h200_cost_at_rate": 1.472615,
+   "cost_with_h200_at_rate": 3.553313
+  },
+  "mtp": {
+   "runs": 6,
+   "cost_usd": 3.177915,
+   "gpu_hours": 0.804535,
+   "h200_runs": 0,
+   "h200_wall_s": 0.0,
+   "h200_cost_logged": 0.0,
+   "h200_logged_rate": null,
+   "h200_rate": 4.99,
+   "h200_cost_at_rate": 0.0,
+   "cost_with_h200_at_rate": 3.177915
+  },
+  "wave2": {
+   "runs": 21,
+   "cost_usd": 8.681727,
+   "gpu_hours": 2.08645,
+   "h200_runs": 6,
+   "h200_wall_s": 1523.935829,
+   "h200_cost_logged": 2.112345,
+   "h200_logged_rate": 4.990001,
+   "h200_rate": 4.99,
+   "h200_cost_at_rate": 2.112344,
+   "cost_with_h200_at_rate": 8.681726
   },
   "jobs_without_recorded_cost": {
    "dispatch": {
@@ -8221,13 +11265,13 @@
    "grow-clone-k32": 8.00245
   },
   "runs": {
-   "total": 139,
-   "main_study": 115,
+   "total": 160,
+   "main_study": 136,
    "seedwave": 24,
-   "main_with_jsonl": 104,
+   "main_with_jsonl": 125,
    "main_without_jsonl": 11,
-   "jsonl_files": 128,
-   "log_files": 106
+   "jsonl_files": 149,
+   "log_files": 127
   }
  },
  "facts": {
@@ -8525,6 +11569,46 @@
    "study": "deletion"
   },
   {
+   "id": "mod-dense-fm",
+   "issue": "#14",
+   "question": "Does Mixture-of-Depths lower the loss of the dense model (MoD in every other block, 12.5% of tokens) at equal FLOPs, against the same model trained on fewer tokens (same seed)?",
+   "verdict": "wins",
+   "headline": "\u0394val -0.282 / -0.282 against mod-fm-dense; 27.4% fewer analytic FLOPs per token; the baseline ran on a different card in 2 of 2 seeds",
+   "study": "mod"
+  },
+  {
+   "id": "mod-moe-fm",
+   "issue": "#14",
+   "question": "Does Mixture-of-Depths lower the loss of the 64-expert MoE (MoD in every other block, 12.5% of tokens) at equal FLOPs, against the same model trained on fewer tokens (same seed)?",
+   "verdict": "wins",
+   "headline": "\u0394val -0.470 / -0.253 against mod-fm-moe; 27.5% fewer analytic FLOPs per token; the baseline ran on a different card in 1 of 2 seeds",
+   "study": "mod"
+  },
+  {
+   "id": "mod-dense-eq",
+   "issue": "#14",
+   "question": "At equal tokens, does Mixture-of-Depths change the loss of the dense model (about 27% fewer FLOPs per token)?",
+   "verdict": "inconclusive",
+   "headline": "\u0394val +0.016 / +0.056 against bal-dense / mod-ref-dense-s1",
+   "study": "mod"
+  },
+  {
+   "id": "mod-moe-eq",
+   "issue": "#14",
+   "question": "At equal tokens, does Mixture-of-Depths change the loss of the 64-expert MoE model (about 27% fewer FLOPs per token)?",
+   "verdict": "inconclusive",
+   "headline": "\u0394val -0.022 / -0.008 against bal-bias-seq",
+   "study": "mod"
+  },
+  {
+   "id": "mod-speed",
+   "issue": "#14",
+   "question": "Does Mixture-of-Depths raise the measured tokens per second at least 2\u00d7 on both seeds?",
+   "verdict": "inconclusive",
+   "headline": "tokens per second 1.22\u00d7 / 1.03\u00d7 (dense) and 1.29\u00d7 / 1.33\u00d7 (MoE) against the equal-token references; the dense seed-1 reference ran on another card; below the 2\u00d7 rule",
+   "study": "mod"
+  },
+  {
    "id": "relu-loss",
    "issue": "#15",
    "question": "Does ReMoE (ReLU routing, sparsity target 0.875) match the loss of sign bias, with the sparsity on target?",
@@ -8539,6 +11623,62 @@
    "verdict": "loses",
    "headline": "MaxVio 26.033 / 17.178 against 1.215 / 1.707; dead experts at the last log 370 / 322 against 1 / 1; lambda sat at its floor from 13.4M tokens on both seeds",
    "study": "remoe"
+  },
+  {
+   "id": "stable-f6m",
+   "issue": "#16",
+   "question": "Does freezing the router (and the sign bias) after 6M tokens (20% of the run) change the loss against the unfrozen control stable-ctl?",
+   "verdict": "inconclusive",
+   "headline": "\u0394val -0.039 / +0.133 against stable-ctl; against bal-bias +0.061 / +0.198",
+   "study": "stablemoe"
+  },
+  {
+   "id": "stable-f15m",
+   "issue": "#16",
+   "question": "Does freezing the router (and the sign bias) after 15M tokens (50% of the run) change the loss against the unfrozen control stable-ctl?",
+   "verdict": "inconclusive",
+   "headline": "\u0394val -0.053 / +0.027 against stable-ctl; against bal-bias +0.047 / +0.092",
+   "study": "stablemoe"
+  },
+  {
+   "id": "stable-churn",
+   "issue": "#16",
+   "question": "Does the freeze cut the routing fluctuation (share of a token's experts replaced between probes) at least 2\u00d7 on both seeds?",
+   "verdict": "inconclusive",
+   "headline": "slot fluctuation after the freeze, control over frozen: 1.72\u00d7 / 1.70\u00d7 (6M), 1.41\u00d7 / 1.36\u00d7 (15M); the router's input still moves, so routing still changes",
+   "study": "stablemoe"
+  },
+  {
+   "id": "stable-balance",
+   "issue": "#16",
+   "question": "Does a router and bias frozen at 6M tokens keep expert load as even as the unfrozen control?",
+   "verdict": "loses",
+   "headline": "MaxVio 3.584 / 3.572 against 0.766 / 1.432; at the freeze it was 5.16 / 5.23",
+   "study": "stablemoe"
+  },
+  {
+   "id": "mtp-d1",
+   "issue": "#16",
+   "question": "Does multi-token prediction (one head, weight 0.3) lower the main validation loss against the control stable-ctl?",
+   "verdict": "inconclusive",
+   "headline": "\u0394val -0.102 / -0.049 against stable-ctl; against bal-bias -0.002 / +0.016",
+   "study": "mtp"
+  },
+  {
+   "id": "mtp-d2",
+   "issue": "#16",
+   "question": "Does multi-token prediction (two heads, weight 0.3) lower the main validation loss against the control stable-ctl?",
+   "verdict": "inconclusive",
+   "headline": "\u0394val -0.039 / -0.068 against stable-ctl; against bal-bias +0.061 / -0.003",
+   "study": "mtp"
+  },
+  {
+   "id": "mtp-d1-w01",
+   "issue": "#16",
+   "question": "Does multi-token prediction (one head, weight 0.1) lower the main validation loss against the control stable-ctl?",
+   "verdict": "inconclusive",
+   "headline": "\u0394val -0.065 / -0.067 against stable-ctl; against bal-bias +0.035 / -0.002",
+   "study": "mtp"
   },
   {
    "id": "gran-top1",

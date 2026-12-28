@@ -1114,6 +1114,29 @@ function phase2() {
       ${panel('p2-rm-sp', 'Share of closed gates over training', `Averaged over the 12 ReLU layers. The dashed line is the ${RMX.target} target. Sparsity crossed it at ${(RMX.seeds[0].first_over_target_tokens / 1e6).toFixed(1)}M and ${(RMX.seeds[1].first_over_target_tokens / 1e6).toFixed(1)}M tokens and stayed above it; the coefficient λ was at its floor of 1e-30 from ${(RMX.seeds[0].lambda_floor_first_tokens / 1e6).toFixed(1)}M tokens on both seeds, so the controller could no longer act.`, '')}
       ${panel('p2-rm-layer', 'Active experts per token, by layer', `Mean of the last 20 logs. The controller sees only the all-layer average: layer 0 stays near dense while the middle layers of seed 0 are almost closed (layer 5: ${(100 * RMX.seeds[0].layer_zero_tok[5]).toFixed(0)}% of tokens get no expert). The dashed line is the top-8 reference.`, '')}
     </div>`);
+  /* ---- Mixture-of-Depths (#14), StableMoE router freeze and multi-token prediction (#16): data from P.mod, P.stablemoe, P.mtp */
+  const MDX = P.mod, STX = P.stablemoe, MTX = P.mtp, verdictStudy = (issue, study) => `<ul class="p2-vl">${P.scoreboard.filter(r => r.issue === issue && r.study === study).map(r => `<li>${chip(r.verdict)} ${esc(r.question)} <span class="mono">${esc(r.headline)}</span></li>`).join('')}</ul>`;
+  host.insertAdjacentHTML('beforeend', `
+    <h3 class="p2-h" id="p2-md-h">Mixture-of-Depths (#14)</h3>
+    <p class="lede" style="margin-bottom:14px">Only the top 12.5% of the tokens of each sequence go through attention and the feed-forward network in every other block; the rest skip it. Nine runs (${usd(P.cost.mod.cost_usd)} as logged). <b>At equal FLOPs it wins on both seeds</b> against references trained on fewer tokens, but <b>at equal tokens it is inconclusive</b>: the margin is about what 38% more tokens buys. The references ran on an H200 in 3 of 4 runs, the FLOP count is analytic, and the measured speed-up is 1.2× to 1.3× where cards matched (1.03× against an H200 reference; no same-host A/B).</p>
+    ${verdictStudy('#14', 'mod')}
+    <div class="grid2">
+      ${panel('p2-md-dv', 'Δ validation loss', 'Seed 0 and seed 1. Dashed lines = ±0.09. Against the FLOP-matched references (fewer tokens) both seeds are far below -0.09; at equal tokens all four are inside ±0.09.', 'Wins at equal FLOPs, inconclusive at equal tokens.')}
+      ${panel('p2-md-sp', 'Tokens per second against the equal-token reference', 'MoD run divided by the unmodified run of the same seed. The dashed line is the 1.38× that the FLOP count allows. The dense seed-1 reference ran on another card (H200).', '')}
+    </div>
+    <h3 class="p2-h" id="p2-st-h">StableMoE router freeze (#16)</h3>
+    <p class="lede" style="margin-bottom:14px">The router (and the sign bias) is frozen after 6M or 15M tokens of 30M; six runs (${usd(P.cost.stablemoe.cost_usd)} as logged), the control is <code>stable-ctl</code>. <b>Loss is inconclusive at both freeze points</b>; the fluctuation after the freeze is lower but by under 2× (the router's input still moves); an early freeze locks in the load imbalance of that moment.</p>
+    ${verdictStudy('#16', 'stablemoe')}
+    <div class="grid2">
+      ${panel('p2-st-ch', 'Routing fluctuation over training, seed 0', 'Share of a token\'s 8 experts replaced between two probes 1.5M tokens apart, mean of the 12 layers. The freeze starts at 6.0M and 15.0M tokens.', '')}
+      ${panel('p2-st-dv', 'Δ validation loss against the control', 'Seed 0 and seed 1. Dashed lines = ±0.09. Both freeze points are inside the band on at least one seed, and the seeds of the 6M freeze disagree in sign.', 'Inconclusive, inconclusive.')}
+    </div>
+    <h3 class="p2-h" id="p2-mt-h">Multi-token prediction (#16)</h3>
+    <p class="lede" style="margin-bottom:14px">Extra heads predict the token after next; only the main next-token loss is compared. Six runs (${usd(P.cost.mtp.cost_usd)} as logged, all H100). <b>Inconclusive for all three arms</b>: lower than the control on both seeds, but the control sits above <code>bal-bias</code> and the arms sit close to it. The analytic cost is +57% (one head) and +114% (two heads) training FLOPs per token; the measured speed is too noisy to price it.</p>
+    ${verdictStudy('#16', 'mtp')}
+    <div class="grid2">
+      ${panel('p2-mt-dv', 'Δ validation loss', 'Seed 0 and seed 1. Dashed lines = ±0.09. Against the control (left three) and against sign bias (right three).', 'All six inside the band on at least one seed.')}
+    </div>`);
   { /* histogram of |seed gap| at 30M tokens */
     const ds = NZ.pairs.filter(p => p.tokens_m < 40).map(p => Math.abs(p.d)), bins = [0, .02, .04, .06, .08, .1];
     const cnt = bins.slice(0, -1).map((b, i) => ds.filter(d => d >= b && d < bins[i + 1]).length);
@@ -1166,6 +1189,16 @@ function phase2() {
       catChart('p2-rm-sp', { kind: 'line', cats: ix.map(i => (rr[0].tokens[i] / 1e6).toFixed(0) + 'M'), series: rr.map((c, sd) => ({ name: 'seed ' + sd, cls: 's' + sd, shape: sd, vals: ix.map(i => c.sparsity[i]) })), ymin: 0.3, ymax: 1, hlines: [{ y: RMX.target, label: 'target 0.875' }], h: 280, yfmt: v => v.toFixed(1), valfmt: v => v.toFixed(3), aria: 'Share of closed gates over training for the two ReMoE runs against the 0.875 target', m: { l: 44 } }); }
     catChart('p2-rm-layer', { kind: 'bars', cats: RMX.seeds[0].layer_active.map((_, i) => String(i)), series: RMX.seeds.map((x, sd) => ({ name: 'seed ' + sd, cls: 's' + sd, vals: x.layer_active })), ymin: 0, hlines: [{ y: 8, label: 'top-8' }], h: 280, yfmt: v => v.toFixed(0), valfmt: v => v.toFixed(2), aria: 'Active experts per token in each ReLU layer, two seeds', m: { l: 44 }, ylabel: 'active experts' });
   }
+  { const md = MDX.pairs, mdk = [['dense_fm', ['dense', 'equal FLOPs']], ['moe_fm', ['MoE', 'equal FLOPs']], ['dense_eq', ['dense', 'equal tokens']], ['moe_eq', ['MoE', 'equal tokens']]];
+    catChart('p2-md-dv', { kind: 'bars', twoLine: true, cats: mdk.map(x => x[1]), series: [0, 1].map(sd => ({ name: 'seed ' + sd, cls: 's' + sd, vals: mdk.map(x => md[x[0]].dval[sd]) })), ymin: -0.55, ymax: 0.15, hlines: [{ y: TH, label: '0.09' }, { y: -TH, label: '−0.09' }], h: 280, yfmt: v => v.toFixed(2), labels: v => sgn(v, 3), valfmt: v => sgn(v, 3), aria: 'Change in validation loss for Mixture-of-Depths against the FLOP-matched and equal-token references, two seeds', m: { l: 44 } });
+    const sk = [['dense_eq', ['dense']], ['moe_eq', ['MoE']]];
+    catChart('p2-md-sp', { kind: 'bars', cats: sk.map(x => x[1]), series: [0, 1].map(sd => ({ name: 'seed ' + sd, cls: 's' + sd, vals: sk.map(x => md[x[0]].tok_s_ratio[sd]) })), ymin: 0, ymax: 1.6, hlines: [{ y: 1 / MDX.flops.dense.ratio, label: '1.38× from FLOPs' }], h: 280, yfmt: v => v.toFixed(1), labels: v => v.toFixed(2) + '×', valfmt: v => v.toFixed(3) + '×', aria: 'Tokens per second of the Mixture-of-Depths runs divided by the equal-token references, two seeds', m: { l: 44 } }); }
+  { const ch = STX.churn, ar = ['stable-ctl', 'stable-f6m', 'stable-f15m'], cl = ['c5', 'c0', 'c3'], nm = ['control', 'frozen at 6M', 'frozen at 15M'];
+    catChart('p2-st-ch', { kind: 'line', cats: ch['stable-ctl'].tokens.map(t => (t / 1e6).toFixed(0) + 'M'), series: ar.map((a, i) => ({ name: nm[i], cls: cl[i], shape: i, vals: ch[a].slot })), ymin: 0, ymax: 0.9, h: 280, yfmt: v => v.toFixed(1), valfmt: v => v.toFixed(3), aria: 'Routing fluctuation (slot) between probes over training for the control and the two frozen arms, seed 0', m: { l: 44 } });
+    const sp = STX.pairs, sk = [['f6m_vs_ctl', ['freeze', '6M']], ['f15m_vs_ctl', ['freeze', '15M']]];
+    catChart('p2-st-dv', { kind: 'bars', twoLine: true, cats: sk.map(x => x[1]), series: [0, 1].map(sd => ({ name: 'seed ' + sd, cls: 's' + sd, vals: sk.map(x => sp[x[0]].dval[sd]) })), ymin: -0.15, ymax: 0.2, hlines: [{ y: TH, label: '0.09' }, { y: -TH, label: '−0.09' }], h: 280, yfmt: v => v.toFixed(2), labels: v => sgn(v, 3), valfmt: v => sgn(v, 3), aria: 'Change in validation loss for the router freeze against the unfrozen control, two seeds', m: { l: 44 } }); }
+  { const mp = MTX.pairs, mk = [['mtp-d1_vs_ctl', ['1 head', 'control']], ['mtp-d2_vs_ctl', ['2 heads', 'control']], ['mtp-d1-w01_vs_ctl', ['w 0.1', 'control']], ['mtp-d1_vs_bias', ['1 head', 'sign bias']], ['mtp-d2_vs_bias', ['2 heads', 'sign bias']], ['mtp-d1-w01_vs_bias', ['w 0.1', 'sign bias']]];
+    catChart('p2-mt-dv', { kind: 'bars', twoLine: true, cats: mk.map(x => x[1]), series: [0, 1].map(sd => ({ name: 'seed ' + sd, cls: 's' + sd, vals: mk.map(x => mp[x[0]].dval[sd]) })), ymin: -0.15, ymax: 0.15, hlines: [{ y: TH, label: '0.09' }, { y: -TH, label: '−0.09' }], h: 280, yfmt: v => v.toFixed(2), labels: v => sgn(v, 2), valfmt: v => sgn(v, 3), aria: 'Change in validation loss for multi-token prediction against the control and against sign bias, two seeds', m: { l: 44 } }); }
 }
 
 function redrawAll() { CHARTS.forEach(c => c.draw()); }

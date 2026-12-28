@@ -1,0 +1,16 @@
+[mod-fm-dense-s1] 664 steps x 32,768 tok from clock 0M | ffn=dense | params total 40.6M active 40.6M | NVIDIA H200
+[mod-fm-dense-s1]    1.5M  train 7.4438  val 7.9632  411,208 tok/s
+[mod-fm-dense-s1]    3.0M  train 6.9888  val 6.9682  411,739 tok/s
+[mod-fm-dense-s1]    4.5M  train 6.6697  val 6.5922  412,167 tok/s
+[mod-fm-dense-s1]    6.0M  train 6.2970  val 6.3121  412,400 tok/s
+[mod-fm-dense-s1]    7.5M  train 6.0902  val 6.0777  412,381 tok/s
+[mod-fm-dense-s1]    9.0M  train 5.8737  val 5.8876  412,136 tok/s
+[mod-fm-dense-s1]   10.5M  train 5.6885  val 5.7412  412,073 tok/s
+[mod-fm-dense-s1]   12.0M  train 5.5571  val 5.6358  411,889 tok/s
+[mod-fm-dense-s1]   13.5M  train 5.4516  val 5.5070  411,756 tok/s
+[mod-fm-dense-s1]   15.0M  train 5.3566  val 5.4153  411,869 tok/s
+[mod-fm-dense-s1]   16.5M  train 5.2913  val 5.3245  411,950 tok/s
+[mod-fm-dense-s1]   18.0M  train 5.1731  val 5.2607  412,047 tok/s
+[mod-fm-dense-s1]   19.5M  train 5.1466  val 5.1567  412,106 tok/s
+[mod-fm-dense-s1]   21.0M  train 4.9860  val 5.0405  412,199 tok/s
+[mod-fm-dense-s1] done: val 4.9977 | 412,227 tok/s | peak 26.93 GiB | 63s | $0.088

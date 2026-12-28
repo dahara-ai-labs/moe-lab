@@ -1,0 +1,22 @@
+[stable-f15m] 915 steps x 32,768 tok from clock 0M | ffn=moe E=64 k=8 h=128 | params total 139.9M active 40.9M | NVIDIA H100 80GB HBM3
+[stable-f15m]    1.5M  train 7.5821  val 7.5924 maxvio 6.62 dead 175  41,787 tok/s
+[stable-f15m]    3.0M  train 6.9875  val 6.9409 maxvio 6.12 dead 227  32,469 tok/s
+[stable-f15m]    4.5M  train 6.6121  val 6.5403 maxvio 5.78 dead 114  30,594 tok/s
+[stable-f15m]    6.0M  train 6.2400  val 6.2648 maxvio 5.15 dead 45  31,286 tok/s
+[stable-f15m]    7.5M  train 6.0566  val 6.0459 maxvio 4.99 dead 20  32,142 tok/s
+[stable-f15m]    9.0M  train 5.8419  val 5.8539 maxvio 4.60 dead 15  33,929 tok/s
+[stable-f15m]   10.5M  train 5.6605  val 5.7090 maxvio 4.25 dead 2  36,119 tok/s
+[stable-f15m]   12.0M  train 5.5283  val 5.6136 maxvio 3.95 dead 1  38,599 tok/s
+[stable-f15m]   13.5M  train 5.4273  val 5.4838 maxvio 3.45 dead 0  41,468 tok/s
+[stable-f15m]   15.0M  train 5.3344  val 5.3863 maxvio 2.90 dead 0  44,433 tok/s
+[stable-f15m] router frozen from step 458 (15,007,744 tokens into the run)
+[stable-f15m]   16.5M  train 5.2672  val 5.2931 maxvio 2.72 dead 0  47,328 tok/s
+[stable-f15m]   18.0M  train 5.1399  val 5.2226 maxvio 2.58 dead 1  50,064 tok/s
+[stable-f15m]   19.5M  train 5.1185  val 5.1371 maxvio 2.50 dead 1  52,693 tok/s
+[stable-f15m]   21.0M  train 5.0107  val 5.0619 maxvio 2.43 dead 1  55,152 tok/s
+[stable-f15m]   22.5M  train 4.9694  val 5.0011 maxvio 2.36 dead 1  57,538 tok/s
+[stable-f15m]   24.0M  train 4.9136  val 4.9456 maxvio 2.26 dead 1  59,809 tok/s
+[stable-f15m]   25.5M  train 4.8654  val 4.9001 maxvio 2.20 dead 1  61,974 tok/s
+[stable-f15m]   27.0M  train 4.7548  val 4.8089 maxvio 2.14 dead 0  63,996 tok/s
+[stable-f15m]   28.5M  train 4.6553  val 4.7172 maxvio 2.16 dead 0  65,972 tok/s
+[stable-f15m] done: val 4.6534 | 67,821 tok/s | peak 56.88 GiB | 510s | $0.559

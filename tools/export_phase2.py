@@ -446,8 +446,24 @@ WAVE_ARMS = ('ec-cf1', 'ec-cf2', 'ec-ctl-k8', 'ec-ctl-k16', 'rt-relu')
 EC_ARMS = WAVE_ARMS[:4]
 
 
-def is_wave(name):
+def is_ec_wave(name):
     return re.sub(r'-s1$', '', name) in WAVE_ARMS
+
+
+# The Mixture-of-Depths (#14), StableMoE router-freeze and multi-token-prediction (#16) wave: 21 runs on a different Modal workspace than every earlier run.
+# Same treatment as the wave above: own cost blocks, left out of the phase-2a total, the pooled seed-noise estimate and the logged mean per run.
+MOD_ARMS = ('mod-c125', 'mod-moe-c125', 'mod-fm-dense', 'mod-fm-moe')      # mod-ref-dense-s1 is the one run of a fifth arm (no seed-0 twin)
+STABLE_ARMS = ('stable-ctl', 'stable-f6m', 'stable-f15m')
+MTP_ARMS = ('mtp-d1', 'mtp-d2', 'mtp-d1-w01')
+WAVE2_ARMS = MOD_ARMS + ('mod-ref-dense',) + STABLE_ARMS + MTP_ARMS
+
+
+def is_wave2(name):
+    return re.sub(r'-s1$', '', name) in WAVE2_ARMS
+
+
+def is_wave(name):
+    return is_ec_wave(name) or is_wave2(name)
 
 
 def _cost_of(rs):
@@ -479,7 +495,9 @@ def build_cost():
                 sinkhorn=_cost_of(sink), monitor=_cost_of([run(MONITOR_RUN)]),
                 expert_choice=dict(**_cost_of([run(a + s) for a in EC_ARMS for s in ('', '-s1')]),
                                    by_arm={a: r6(sum(run(a + s)['cost_usd'] for s in ('', '-s1'))) for a in EC_ARMS}),
-                remoe=_cost_of([run('rt-relu'), run('rt-relu-s1')]), jobs_without_recorded_cost=jobs)
+                remoe=_cost_of([run('rt-relu'), run('rt-relu-s1')]),
+                mod=_cost_of([_x(n) for n in MOD_RUNS]), stablemoe=_cost_of([_x(n) for n in STABLE_RUNS]), mtp=_cost_of([_x(n) for n in MTP_RUNS]),
+                wave2=_cost_of([_x(n) for n in MOD_RUNS + STABLE_RUNS + MTP_RUNS]), jobs_without_recorded_cost=jobs)
 
 
 
@@ -673,11 +691,15 @@ def build_noise(t, shoot, mu, sk):
     cost = [J(p)['cost_usd'] for p in sorted(glob.glob(str(R / 'run_*.json'))) if abs(J(p)['steps'] * J(p)['tokens_per_step'] - 30e6) < 2e6 and J(p)['gpu'].startswith('NVIDIA H100')
             and not is_seedwave(Path(p).stem[len('run_'):]) and Path(p).stem[len('run_'):] != MONITOR_RUN   # the monitored run does extra work per step
             and not is_wave(Path(p).stem[len('run_'):])]
-    wave = [p for p in allpairs if is_wave(p['name'])]
-    d30w = [p['d'] for p in allpairs if p['tokens_m'] < 40]
+    wave = [p for p in allpairs if is_ec_wave(p['name'])]
+    wave2 = [p for p in allpairs if is_wave2(p['name'])]
+    d30w = [p['d'] for p in allpairs if p['tokens_m'] < 40 and not is_wave2(p['name'])]
+    d30w2 = [p['d'] for p in wave2 if abs(p['tokens_m'] - 30) < 1]                # the wave's own eight 30M-token pairs
+    d30all = [p['d'] for p in allpairs if abs(p['tokens_m'] - 30) < 1]            # every 30M-token pair: the 29 published, the 5 of the first wave, the 7 of the second (the two FLOP-matched pairs ran 21.7M tokens)
     wave_cost = [J(R / f'run_{a}{s}.json')['cost_usd'] for a in WAVE_ARMS for s in ('', '-s1')]
     power = {f'{d:g}'.replace('.', 'p'): r6(N.rule_power(sigma, d)) for d in (0.03, 0.05, 0.09, 0.15, 0.3)}
     return dict(wave_pairs=wave, sigma_with_wave=r6(N.pooled_sd(d30w)), n30_with_wave=len(d30w),
+                wave2_pairs=wave2, sigma_wave2_30m=r6(N.pooled_sd(d30w2)), n30_wave2=len(d30w2), sigma_with_all_waves=r6(N.pooled_sd(d30all)), n30_with_all_waves=len(d30all),
                 logged_usd_per_run_h100_30m_with_wave=r6(np.mean(cost + wave_cost)), logged_runs_h100_30m_with_wave=len(cost) + len(wave_cost),
                 pairs=ps, summary=summ, sigma=r6(sigma), delta_sd=r6(sigma * np.sqrt(2)), z=N.Z, usd_per_run=N.USD_PER_RUN, logged_usd_per_run_h100_30m=r6(np.mean(cost)),
                 logged_runs_h100_30m=len(cost), comparisons=comps, rule_power=power,
@@ -808,8 +830,175 @@ def build_remoe():
     return out
 
 
+# ---------------------------------------------------------------- #14 Mixture-of-Depths, #16 StableMoE router freeze and multi-token prediction
+# 21 runs (results/full run_mod-*, run_stable-*, run_mtp-*), seeds 0 and 1.  The comparisons are the ones written down in docs/learn/mixture-of-depths.md and
+# docs/learn/stablemoe-and-mtp.md before the runs, under the two-seed pass rule.  Some of the runs ran on an H200 (the gpu field of every run is exported).
+MOD_RUNS = [a + s for a in MOD_ARMS for s in ('', '-s1')] + ['mod-ref-dense-s1']
+STABLE_RUNS = [a + s for a in STABLE_ARMS for s in ('', '-s1')]
+MTP_RUNS = [a + s for a in MTP_ARMS for s in ('', '-s1')]
+
+
+def _x(n):
+    """One run, for the wave-2 blocks: dense runs have no MaxVio or dead experts (None), every field comes from the result file."""
+    d = J(R / f'run_{n}.json')
+    c = d['curve']
+    mv = [v for v in c.get('maxvio', [])[-20:] if v is not None]
+    return dict(name=n, val=r6(d['final_val']), val_raw=float(d['final_val']), train=r6(d['final_train']), val_train_gap=r6(d['final_val'] - d['final_train']),
+                maxvio=r6(np.mean(mv)) if mv else None, dead=int(c['dead'][-1]) if mv and c['dead'][-1] is not None else None,
+                tok_s=r6(d['tok_per_s']), peak_gib=r6(d['peak_mem_bytes'] / 2 ** 30), gpu=d['gpu'], cost_usd=r6(d['cost_usd']), wall_s=r6(d['wall_s']),
+                train_time_s=r6(d['train_time_s']), tokens=int(d['t_end']), steps=int(d['steps']), seed=int(d['cfg']['seed']),
+                flops_per_token=r6(d['counts']['flops_per_token']), flops_per_token_train=r6(d['counts'].get('flops_per_token_train', d['counts']['flops_per_token'])),
+                diverged=bool(d['diverged']), torch=d['torch'])
+
+
+def _pair2(key, arm, base):
+    """One seed-matched comparison.  arm and base are (seed-0 run, seed-1 run) names; they need not be twins (the dense reference of seed 1 is mod-ref-dense-s1)."""
+    a, b = [_x(n) for n in arm], [_x(n) for n in base]
+    d = [r6(x['val_raw'] - y['val_raw']) for x, y in zip(a, b)]          # differences of the unrounded final losses (the printed value of mtp-d2 against stable-ctl is -0.039)
+    out = dict(id=key, arm=list(arm), base=list(base), dval=d, loss_verdict=loss_verdict(*d), dval_mean=r6(sum(d) / 2),
+               same_gpu=[x['gpu'] == y['gpu'] for x, y in zip(a, b)], gpus=[[x['gpu'], y['gpu']] for x, y in zip(a, b)],
+               tok_s_ratio=[r6(x['tok_s'] / y['tok_s']) for x, y in zip(a, b)], peak_gib_ratio=[r6(x['peak_gib'] / y['peak_gib']) for x, y in zip(a, b)],
+               flops_ratio=[r6(x['flops_per_token_train'] / y['flops_per_token_train']) for x, y in zip(a, b)], tokens_ratio=[r6(x['tokens'] / y['tokens']) for x, y in zip(a, b)],
+               time_ratio=[r6(x['train_time_s'] / y['train_time_s']) for x, y in zip(a, b)])
+    if all(x['maxvio'] is not None and y['maxvio'] is not None for x, y in zip(a, b)):
+        out['maxvio'] = mech_zero([y['maxvio'] for y in b], [x['maxvio'] for x in a])
+        out['dead'] = mech_zero([y['dead'] for y in b], [x['dead'] for x in a])
+    return out
+
+
+def _last20(n, key):
+    return r6(np.mean(J(R / f'run_{n}.json')['curve'][key][-20:]))
+
+
+def _mod_stats(n):
+    d = J(R / f'run_{n}.json')
+    m = d['evals']['mod'][-1]
+    rows = _rows(n)
+    return dict(predictor=m['predictor'], threshold=m['threshold'], topk=m['topk'], acc_last20=_last20(n, 'mod_acc'), bce_last20=_last20(n, 'mod_bce'),
+                mod_blocks=len(rows[-1]['mod']), capacity=d['cfg']['mod_capacity'], every=d['cfg']['mod_every'],
+                predictor_minus_topk=r6(m['predictor']['val'] - m['topk']['val']), threshold_minus_topk=r6(m['threshold']['val'] - m['topk']['val']))
+
+
+def build_mod():
+    """Mixture-of-Depths (#14).  Decides: each MoD run against the FLOP-matched baseline of the same seed (same recipe without MoD, trained on tokens x FLOPs(MoD) / FLOPs(baseline)
+    tokens), validation loss measured with the causal predictor.  Also reported: equal tokens (bal-dense with mod-ref-dense-s1 for seed 1; bal-bias-seq), throughput and memory
+    as ratios, the predictor against the non-causal top-k from the same weights, and the fraction of tokens the predictor processes.  FLOPs are the analytic counts() of the model."""
+    out = dict(runs={n: _x(n) for n in MOD_RUNS}, baselines={n: _x(n) for n in ('bal-dense', 'bal-bias-seq', 'bal-bias-seq-s1', 'bal-bias', 'bal-bias-s1')})
+    out['mod_stats'] = {n: _mod_stats(n) for n in ('mod-c125', 'mod-c125-s1', 'mod-moe-c125', 'mod-moe-c125-s1')}
+    S0, S1 = ('', '-s1')
+    two = lambda a: (a + S0, a + S1)  # noqa: E731
+    out['pairs'] = {
+        'dense_fm': _pair2('dense_fm', two('mod-c125'), two('mod-fm-dense')),
+        'moe_fm': _pair2('moe_fm', two('mod-moe-c125'), two('mod-fm-moe')),
+        'dense_eq': _pair2('dense_eq', two('mod-c125'), ('bal-dense', 'mod-ref-dense-s1')),
+        'moe_eq': _pair2('moe_eq', two('mod-moe-c125'), two('bal-bias-seq')),
+        'moe_vs_bias': _pair2('moe_vs_bias', two('mod-moe-c125'), two('bal-bias'))}
+    # the tokens effect alone: the FLOP-matched baselines against the equal-token ones, no MoD involved
+    out['tokens_effect'] = dict(dense=[r6(_x(a)['val'] - _x(b)['val']) for a, b in zip(two('mod-fm-dense'), ('bal-dense', 'mod-ref-dense-s1'))],
+                                moe=[r6(_x(a)['val'] - _x(b)['val']) for a, b in zip(two('mod-fm-moe'), two('bal-bias-seq'))])
+    out['flops'] = dict(dense=dict(base=_x('mod-fm-dense')['flops_per_token'], mod=_x('mod-c125')['flops_per_token']),
+                        moe=dict(base=_x('mod-fm-moe')['flops_per_token'], mod=_x('mod-moe-c125')['flops_per_token']))
+    for k in ('dense', 'moe'):
+        out['flops'][k]['ratio'] = r6(out['flops'][k]['mod'] / out['flops'][k]['base'])
+        out['flops'][k]['saving'] = r6(1 - out['flops'][k]['ratio'])
+    out['seed_gap'] = {a: r6(_x(a + S1)['val'] - _x(a)['val']) for a in MOD_ARMS}
+    out['seed_gap']['bal-bias-seq'] = r6(_x('bal-bias-seq-s1')['val'] - _x('bal-bias-seq')['val'])
+    out['gpus'] = sorted({r['gpu'] for r in out['runs'].values()})
+    out['h200_runs'] = sorted(n for n, r in out['runs'].items() if 'H200' in r['gpu'])
+    out['not_run'] = ['throughput on an expert-parallel layout', 'a capacity other than 12.5%', 'MoD in every block', 'wall-clock time to a target loss on one host']
+    return out
+
+
+def _churn(n):
+    """Routing fluctuation of a run with track_churn: per probe (every 1.5M tokens, probe i against probe i-1), the mean over the 12 MoE layers of the
+    set-mode and slot-mode share (moelab/stablemoe.py)."""
+    e = J(R / f'run_{n}.json')['evals']
+    return dict(tokens=[int(t) for t in e['tokens']], set=[r6(np.mean(r)) for r in e['churn']], slot=[r6(np.mean(r)) for r in e['churn_slot']])
+
+
+def _at(n, key, tokens):
+    c = J(R / f'run_{n}.json')['curve']
+    i = max(j for j, t in enumerate(c['tokens']) if t <= tokens)
+    return c[key][i]
+
+
+def build_stablemoe():
+    """StableMoE router freeze (#16).  Mechanism: the routing fluctuation (slot mode: the share of a token's 8 experts replaced between two probes) averaged over the probes
+    strictly after the freeze step, against the control's value at the same probes (stable-ctl, same recipe, track_churn on), counted if the ratio is at least 2x on both seeds.
+    Loss: the two-seed pass rule against stable-ctl (the matched control) and, as context, bal-bias.  The freeze also freezes the sign bias (router_freeze_bias True), so the
+    balance after the freeze is the balance at the freeze."""
+    names = [a + s for a in STABLE_ARMS for s in ('', '-s1')]
+    out = dict(runs={n: _x(n) for n in names}, baselines={n: _x(n) for n in ('bal-bias', 'bal-bias-s1')}, churn={n: _churn(n) for n in names})
+    tps = J(R / 'run_stable-ctl.json')['tokens_per_step']
+    out['tokens_per_step'] = tps
+    out['pairs'] = {k: _pair2(k, (a, a + '-s1'), (b, b + '-s1')) for k, a, b in (
+        ('f6m_vs_ctl', 'stable-f6m', 'stable-ctl'), ('f15m_vs_ctl', 'stable-f15m', 'stable-ctl'),
+        ('f6m_vs_bias', 'stable-f6m', 'bal-bias'), ('f15m_vs_bias', 'stable-f15m', 'bal-bias'), ('ctl_vs_bias', 'stable-ctl', 'bal-bias'))}
+    out['freeze'] = {}
+    for a in ('stable-f6m', 'stable-f15m'):
+        ft = J(R / f'run_{a}.json')['cfg']['router_freeze_tokens']
+        step = -(-ft // tps)                                             # ceil: the first step at which the router is frozen
+        blk = dict(freeze_tokens=int(ft), freeze_step=int(step), first_frozen_token=int(step * tps), seeds=[], ratio={})
+        for sfx in ('', '-s1'):
+            ch, ct = out['churn'][a + sfx], out['churn']['stable-ctl' + sfx]
+            idx = [i for i, t in enumerate(ch['tokens']) if t > step * tps]       # probes whose whole interval lies after the freeze
+            pre = [i for i, t in enumerate(ch['tokens']) if 0 < i and t <= step * tps]
+            mean = lambda xs, ix: r6(np.mean([xs[i] for i in ix]))  # noqa: E731
+            last3 = [i for i in idx if ch['tokens'][i] >= 20e6]
+            blk['seeds'].append(dict(
+                post_probes=len(idx), first_post_token=int(ch['tokens'][idx[0]]),
+                slot_arm=mean(ch['slot'], idx), slot_ctl=mean(ct['slot'], idx), set_arm=mean(ch['set'], idx), set_ctl=mean(ct['set'], idx),
+                slot_arm_first=r6(ch['slot'][idx[0]]), slot_ctl_first=r6(ct['slot'][idx[0]]),
+                slot_arm_last3=mean(ch['slot'], last3), slot_ctl_last3=mean(ct['slot'], last3),
+                slot_arm_pre=mean(ch['slot'], pre), slot_ctl_pre=mean(ct['slot'], pre),
+                maxvio_at_freeze=r6(_at(a + sfx, 'maxvio', step * tps)), dead_at_freeze=int(_at(a + sfx, 'dead', step * tps)),
+                ctl_maxvio_at_freeze=r6(_at('stable-ctl' + sfx, 'maxvio', step * tps)), ctl_dead_at_freeze=int(_at('stable-ctl' + sfx, 'dead', step * tps))))
+        sd = blk['seeds']
+        blk['ratio'] = dict(slot=mech([x['slot_ctl'] for x in sd], [x['slot_arm'] for x in sd]),
+                            set=mech([x['set_ctl'] for x in sd], [x['set_arm'] for x in sd]),
+                            slot_first=mech([x['slot_ctl_first'] for x in sd], [x['slot_arm_first'] for x in sd]),
+                            slot_last3=mech([x['slot_ctl_last3'] for x in sd], [x['slot_arm_last3'] for x in sd]))
+        out['freeze'][a] = blk
+    out['seed_gap'] = {a: r6(out['runs'][a + '-s1']['val'] - out['runs'][a]['val']) for a in STABLE_ARMS}
+    out['seed_gap']['bal-bias'] = r6(out['baselines']['bal-bias-s1']['val'] - out['baselines']['bal-bias']['val'])
+    out['gpus'] = sorted({r['gpu'] for r in out['runs'].values()})
+    out['h200_runs'] = sorted(n for n, r in out['runs'].items() if 'H200' in r['gpu'])
+    out['not_run'] = ['StableMoE stage 1 (distilled word-embedding router)', 'a distilled-router stage 2', 'a freeze with the sign bias left trainable (router_freeze_bias False)']
+    return out
+
+
+def build_mtp():
+    """Multi-token prediction (#16).  Loss: the main next-token validation loss only (the heads' loss is a training aid), two-seed pass rule against stable-ctl (the matched
+    control: the arm differs from it in mtp_depth and mtp_ce_chunk only) and, as context, bal-bias; depth 2 and weight 0.1 also against depth 1 weight 0.3.
+    Cost: tokens per second and peak memory as ratios to stable-ctl, and the analytic FLOPs per training token of counts()."""
+    names = [a + s for a in MTP_ARMS for s in ('', '-s1')]
+    out = dict(runs={n: _x(n) for n in names}, baselines={n: _x(n) for n in ('stable-ctl', 'stable-ctl-s1', 'bal-bias', 'bal-bias-s1')})
+    for n in names:
+        out['runs'][n]['head_loss'] = _last20(n, 'mtp')
+        out['runs'][n]['main_loss_last20'] = _last20(n, 'loss')
+        out['runs'][n]['head_minus_main'] = r6(out['runs'][n]['head_loss'] - out['runs'][n]['main_loss_last20'])
+        out['runs'][n]['mtp_params'] = int(J(R / f'run_{n}.json')['counts']['mtp'])
+    two = lambda a: (a, a + '-s1')  # noqa: E731
+    out['pairs'] = {}
+    for a in MTP_ARMS:
+        out['pairs'][f'{a}_vs_ctl'] = _pair2(f'{a}_vs_ctl', two(a), two('stable-ctl'))
+        out['pairs'][f'{a}_vs_bias'] = _pair2(f'{a}_vs_bias', two(a), two('bal-bias'))
+    out['pairs']['d2_vs_d1'] = _pair2('d2_vs_d1', two('mtp-d2'), two('mtp-d1'))
+    out['pairs']['w01_vs_d1'] = _pair2('w01_vs_d1', two('mtp-d1-w01'), two('mtp-d1'))
+    out['pairs']['ctl_vs_bias'] = _pair2('ctl_vs_bias', two('stable-ctl'), two('bal-bias'))
+    out['seed_gap'] = {a: r6(out['runs'][a + '-s1']['val'] - out['runs'][a]['val']) for a in MTP_ARMS}
+    out['flops'] = dict(ctl=_x('stable-ctl')['flops_per_token_train'], arms={a: _x(a)['flops_per_token_train'] for a in MTP_ARMS})
+    out['flops']['ratio'] = {a: r6(v / out['flops']['ctl']) for a, v in out['flops']['arms'].items()}
+    out['flops']['increase'] = {a: r6(v / out['flops']['ctl'] - 1) for a, v in out['flops']['arms'].items()}
+    out['all_below_ctl'] = all(v < 0 for a in MTP_ARMS for v in out['pairs'][f'{a}_vs_ctl']['dval'])
+    out['gpus'] = sorted({r['gpu'] for r in out['runs'].values()})
+    out['h200_runs'] = sorted(n for n, r in out['runs'].items() if 'H200' in r['gpu'])
+    out['not_run'] = ['using the extra head for speculative decoding', 'depth above 2', 'the heads on a larger model']
+    return out
+
+
 # ---------------------------------------------------------------- scoreboard
-def build_scoreboard(t, ep, st, shoot, mu, dp, pub, sk, dl, sw, ec, rm):
+def build_scoreboard(t, ep, st, shoot, mu, dp, pub, sk, dl, sw, ec, rm, md, sm, mt):
     f = lambda v, d=3: f'{v:+.{d}f}'  # noqa: E731
     A = lambda k, a: t[k]['arms'][a]  # noqa: E731
     rows = []
@@ -982,6 +1171,41 @@ def build_scoreboard(t, ep, st, shoot, mu, dp, pub, sk, dl, sw, ec, rm):
         f"MaxVio {a[0]['maxvio']:.3f} / {a[1]['maxvio']:.3f} against {rm['baselines']['bias'][0]['maxvio']:.3f} / {rm['baselines']['bias'][1]['maxvio']:.3f}; dead experts at the last log "
         f"{a[0]['dead']} / {a[1]['dead']} against {rm['baselines']['bias'][0]['dead']} / {rm['baselines']['bias'][1]['dead']}; lambda sat at its floor from "
         f"{a[0]['lambda_floor_first_tokens'] / 1e6:.1f}M tokens on both seeds", 'remoe')
+    # ---- #14 Mixture-of-Depths: the pre-declared comparison is at equal FLOPs (docs/learn/mixture-of-depths.md); equal tokens and speed are reported beside it
+    MP = md['pairs']
+    for k, nm in (('dense_fm', 'dense model (MoD in every other block, 12.5% of tokens)'), ('moe_fm', '64-expert MoE (MoD in every other block, 12.5% of tokens)')):
+        x = MP[k]
+        add(f"mod-{k.split('_')[0]}-fm", '#14', f'Does Mixture-of-Depths lower the loss of the {nm} at equal FLOPs, against the same model trained on fewer tokens (same seed)?', x['loss_verdict'],
+            f"Δval {f(x['dval'][0])} / {f(x['dval'][1])} against {x['base'][0]}; {md['flops'][k.split('_')[0]]['saving'] * 100:.1f}% fewer analytic FLOPs per token; "
+            f"the baseline ran on a different card in {sum(not g for g in x['same_gpu'])} of 2 seeds", 'mod')
+    for k, nm, ref in (('dense_eq', 'dense', 'bal-dense / mod-ref-dense-s1'), ('moe_eq', '64-expert MoE', 'bal-bias-seq')):
+        x = MP[k]
+        add(f"mod-{k.split('_')[0]}-eq", '#14', f'At equal tokens, does Mixture-of-Depths change the loss of the {nm} model (about 27% fewer FLOPs per token)?', x['loss_verdict'],
+            f"Δval {f(x['dval'][0])} / {f(x['dval'][1])} against {ref}", 'mod')
+    add('mod-speed', '#14', 'Does Mixture-of-Depths raise the measured tokens per second at least 2× on both seeds?', 'inconclusive',
+        f"tokens per second {MP['dense_eq']['tok_s_ratio'][0]:.2f}× / {MP['dense_eq']['tok_s_ratio'][1]:.2f}× (dense) and {MP['moe_eq']['tok_s_ratio'][0]:.2f}× / {MP['moe_eq']['tok_s_ratio'][1]:.2f}× (MoE) "
+        'against the equal-token references; the dense seed-1 reference ran on another card; below the 2× rule', 'mod')
+    # ---- #16 StableMoE router freeze
+    SP = sm['pairs']
+    for a, lab in (('f6m', '6M tokens (20% of the run)'), ('f15m', '15M tokens (50% of the run)')):
+        x = SP[f'{a}_vs_ctl']
+        add(f'stable-{a}', '#16', f'Does freezing the router (and the sign bias) after {lab} change the loss against the unfrozen control stable-ctl?', x['loss_verdict'],
+            f"Δval {f(x['dval'][0])} / {f(x['dval'][1])} against stable-ctl; against bal-bias {f(SP[f'{a}_vs_bias']['dval'][0])} / {f(SP[f'{a}_vs_bias']['dval'][1])}", 'stablemoe')
+    fz = sm['freeze']
+    both = all(fz[a]['ratio']['slot']['counts'] and fz[a]['ratio']['slot']['ratio'][0] >= 2 and fz[a]['ratio']['slot']['ratio'][1] >= 2 for a in fz)
+    add('stable-churn', '#16', 'Does the freeze cut the routing fluctuation (share of a token\'s experts replaced between probes) at least 2× on both seeds?', 'wins' if both else 'inconclusive',
+        f"slot fluctuation after the freeze, control over frozen: {fz['stable-f6m']['ratio']['slot']['ratio'][0]:.2f}× / {fz['stable-f6m']['ratio']['slot']['ratio'][1]:.2f}× (6M), "
+        f"{fz['stable-f15m']['ratio']['slot']['ratio'][0]:.2f}× / {fz['stable-f15m']['ratio']['slot']['ratio'][1]:.2f}× (15M); the router's input still moves, so routing still changes", 'stablemoe')
+    x = SP['f6m_vs_ctl']['maxvio']
+    add('stable-balance', '#16', 'Does a router and bias frozen at 6M tokens keep expert load as even as the unfrozen control?', 'loses' if x['direction'] == 'higher' else 'inconclusive',
+        f"MaxVio {sm['runs']['stable-f6m']['maxvio']:.3f} / {sm['runs']['stable-f6m-s1']['maxvio']:.3f} against {sm['runs']['stable-ctl']['maxvio']:.3f} / {sm['runs']['stable-ctl-s1']['maxvio']:.3f}; "
+        f"at the freeze it was {fz['stable-f6m']['seeds'][0]['maxvio_at_freeze']:.2f} / {fz['stable-f6m']['seeds'][1]['maxvio_at_freeze']:.2f}", 'stablemoe')
+    # ---- #16 multi-token prediction
+    MT = mt['pairs']
+    for a, lab in (('mtp-d1', 'one head, weight 0.3'), ('mtp-d2', 'two heads, weight 0.3'), ('mtp-d1-w01', 'one head, weight 0.1')):
+        x = MT[f'{a}_vs_ctl']
+        add(a, '#16', f'Does multi-token prediction ({lab}) lower the main validation loss against the control stable-ctl?', x['loss_verdict'],
+            f"Δval {f(x['dval'][0])} / {f(x['dval'][1])} against stable-ctl; against bal-bias {f(MT[f'{a}_vs_bias']['dval'][0])} / {f(MT[f'{a}_vs_bias']['dval'][1])}", 'mtp')
     assert all(x['verdict'] != 'check' for x in rows), [x for x in rows if x['verdict'] == 'check']
     rows.sort(key=lambda x: int(x['issue'][1:]))
     return rows
@@ -1024,9 +1248,11 @@ def build():
     shoot, mu, dp, pub = build_shootout(), build_muon(), build_dispatch(), build_public()
     sk, dl = build_sinkhorn(), build_deletion()
     ec, rm = build_expert_choice(), build_remoe()
+    md, sm, mt = build_mod(), build_stablemoe(), build_mtp()
     sw = build_seedwave()
     noise = build_noise(t, shoot, mu, sk)
     ec['seed_noise_sd'], rm['seed_noise_sd'] = noise['sigma'], noise['sigma']
+    md['seed_noise_sd'], sm['seed_noise_sd'], mt['seed_noise_sd'] = noise['sigma'], noise['sigma'], noise['sigma']
     # the runs that were not run, at the logged mean of a 30M-token H100 run (an estimate, never a billed amount)
     sw['cost']['remaining_estimate_usd'] = r6(sw['runs_not_run'] * noise['logged_usd_per_run_h100_30m'])
     sw['cost']['mean_logged_usd_per_run'] = r6(sw['cost']['cost_usd'] / sw['cost']['runs'])        # this wave's own logged mean
@@ -1036,8 +1262,8 @@ def build():
     return dict(
         rule=dict(threshold=THRESH, text='A loss difference counts if |dval| > 0.09 and both seeds agree in sign; a mechanism metric counts if it changes at least 2x on both seeds.',
                   maxvio='mean of the last 20 logged values of the layer-averaged MaxVio'),
-        train=t, ep=ep, studies=st, shootout=shoot, muon=mu, dispatch=dp, public=pub, sinkhorn=sk, deletion=dl, noise=noise, expert_choice=ec, remoe=rm,
-        cost=build_cost(), seedwave=sw, monitoring=build_monitoring(), checks=build_checks(), facts=build_facts(), scoreboard=build_scoreboard(t, ep, st, shoot, mu, dp, pub, sk, dl, sw, ec, rm))
+        train=t, ep=ep, studies=st, shootout=shoot, muon=mu, dispatch=dp, public=pub, sinkhorn=sk, deletion=dl, noise=noise, expert_choice=ec, remoe=rm, mod=md, stablemoe=sm, mtp=mt,
+        cost=build_cost(), seedwave=sw, monitoring=build_monitoring(), checks=build_checks(), facts=build_facts(), scoreboard=build_scoreboard(t, ep, st, shoot, mu, dp, pub, sk, dl, sw, ec, rm, md, sm, mt))
 
 
 def main():

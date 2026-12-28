@@ -1,0 +1,21 @@
+[mod-c125-s1] 915 steps x 32,768 tok from clock 0M | ffn=dense | params total 40.8M active 40.8M | NVIDIA H100 80GB HBM3
+[mod-c125-s1]    1.5M  train 7.3996  val 7.3476  425,123 tok/s
+[mod-c125-s1]    3.0M  train 6.9149  val 6.9072  425,153 tok/s
+[mod-c125-s1]    4.5M  train 6.6058  val 6.5361  425,259 tok/s
+[mod-c125-s1]    6.0M  train 6.2479  val 6.2782  425,298 tok/s
+[mod-c125-s1]    7.5M  train 6.0655  val 6.0628  425,334 tok/s
+[mod-c125-s1]    9.0M  train 5.8575  val 5.8719  425,351 tok/s
+[mod-c125-s1]   10.5M  train 5.6865  val 5.7316  425,362 tok/s
+[mod-c125-s1]   12.0M  train 5.5553  val 5.6233  425,371 tok/s
+[mod-c125-s1]   13.5M  train 5.4514  val 5.5075  425,374 tok/s
+[mod-c125-s1]   15.0M  train 5.3668  val 5.4253  425,355 tok/s
+[mod-c125-s1]   16.5M  train 5.3100  val 5.3447  425,361 tok/s
+[mod-c125-s1]   18.0M  train 5.1955  val 5.2819  425,134 tok/s
+[mod-c125-s1]   19.5M  train 5.1841  val 5.2020  425,152 tok/s
+[mod-c125-s1]   21.0M  train 5.0799  val 5.1343  425,168 tok/s
+[mod-c125-s1]   22.5M  train 5.0311  val 5.0661  425,181 tok/s
+[mod-c125-s1]   24.0M  train 4.9757  val 5.0059  425,182 tok/s
+[mod-c125-s1]   25.5M  train 4.9322  val 4.9555  425,071 tok/s
+[mod-c125-s1]   27.0M  train 4.8151  val 4.8670  425,086 tok/s
+[mod-c125-s1]   28.5M  train 4.7195  val 4.7796  425,100 tok/s
+[mod-c125-s1] done: val 4.7161 | 425,113 tok/s | peak 24.47 GiB | 118s | $0.129

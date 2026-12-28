@@ -45,7 +45,7 @@ Every technical term, metric and benchmark used in the results and guides of moe
 | [Expert output-norm ratios](#expert-output-norm-ratios) | Largest and smallest mean expert output norm over the median; measured once (`mon-ref`) | both near 1 | `mon_en_max_med`, `mon_en_min_med` |
 | [Rank MaxVio](#simulated-per-rank-load-rank-maxvio) | MaxVio of simulated per-GPU load during training; measured once (`mon-ref`) | lower (0 = even) | `mon_rank_maxvio` (monitor=True) |
 | [Fan-out](#fan-out-distinct-units-per-token) | Distinct GPUs or nodes a token's experts land on; measured once (`mon-ref`) | lower | `mon_fan_rank_mean` (monitor=True) |
-| [Routing fluctuation](#routing-fluctuation) | Share of tokens whose experts changed between two probes; not run yet | falls after a freeze | `evals.churn` (track_churn) |
+| [Routing fluctuation](#routing-fluctuation) | Share of tokens whose experts changed between two probes; measured in the six `stable-*` runs | falls after a freeze | `evals.churn` (track_churn) |
 | [Intended demand over capacity](#intended-demand-over-capacity) | Busiest expert's demand over its cap, before drops; not run yet | at most 1 | `mon_cap_demand` (monitor=True) |
 
 ## Index by where it is used
@@ -83,7 +83,10 @@ Each row is a README heading; the terms listed are the ones that heading uses or
 | Monitoring metrics (#23): the first monitored run | [MaxVio scopes (micro-batch and per-sequence)](#maxvio-scopes-micro-batch-and-per-sequence), [MaxVio noise floor](#maxvio-noise-floor), [Selected-weight statistics](#selected-weight-statistics), [Top-k mass](#top-k-mass), [Parameter norm and zero-gradient fraction](#parameter-norm-and-zero-gradient-fraction), [Per-layer auxiliary loss](#per-layer-auxiliary-loss), [Expert output-norm ratios](#expert-output-norm-ratios), [Simulated per-rank load (rank MaxVio)](#simulated-per-rank-load-rank-maxvio), [Fan-out (distinct units per token)](#fan-out-distinct-units-per-token), [Uniform reference (forced-uniform comparison)](#uniform-reference-forced-uniform-comparison) |
 | Expert-choice routing (#11) | [Expert-choice routing](#expert-choice-routing), [Raw vs renormalised gates](#raw-vs-renormalised-gates), [MaxVio](#maxvio), [Dead experts](#dead-experts) |
 | ReMoE: ReLU routing (#15) | [ReMoE (ReLU routing)](#remoe-relu-routing), [MaxVio](#maxvio), [Dead experts](#dead-experts) |
-| Implemented, not run yet (needs GPU time) | [Soft MoE](#soft-moe), [Mixture-of-Depths (MoD)](#mixture-of-depths-mod), [StableMoE router freeze](#stablemoe-router-freeze), [Routing fluctuation](#routing-fluctuation), [Multi-token prediction (MTP)](#multi-token-prediction-mtp), [Router soft-cap](#router-soft-cap), [Router input and logit normalisation](#router-input-and-logit-normalisation), [Raw vs renormalised gates](#raw-vs-renormalised-gates), [Shared-to-routed norm ratio](#shared-to-routed-norm-ratio), [Non-finite gradient guard](#non-finite-gradient-guard), [Intended demand over capacity](#intended-demand-over-capacity), [Max attention logit and routing trace (not implemented)](#max-attention-logit-and-routing-trace-not-implemented) |
+| Mixture-of-Depths (#14) | [Mixture-of-Depths (MoD)](#mixture-of-depths-mod), [FLOPs per token](#flops-per-token), [Seed noise](#seed-noise) |
+| StableMoE router freeze (#16) | [StableMoE router freeze](#stablemoe-router-freeze), [Routing fluctuation](#routing-fluctuation), [MaxVio](#maxvio), [Dead experts](#dead-experts) |
+| Multi-token prediction (#16) | [Multi-token prediction (MTP)](#multi-token-prediction-mtp), [FLOPs per token](#flops-per-token), [Tokens per second](#tokens-per-second) |
+| Implemented, not run yet (needs GPU time) | [Soft MoE](#soft-moe), [Router soft-cap](#router-soft-cap), [Router input and logit normalisation](#router-input-and-logit-normalisation), [Raw vs renormalised gates](#raw-vs-renormalised-gates), [Shared-to-routed norm ratio](#shared-to-routed-norm-ratio), [Non-finite gradient guard](#non-finite-gradient-guard), [Intended demand over capacity](#intended-demand-over-capacity), [Max attention logit and routing trace (not implemented)](#max-attention-logit-and-routing-trace-not-implemented) |
 | What it cost | [Modal and cost accounting](#modal-and-cost-accounting) |
 | The MoE layer, in brief | [MoE layer](#moe-layer), [Router (gate)](#router-gate), [Top-k](#top-k), [Normalised top-k and routed scaling factor](#normalised-top-k-and-routed-scaling-factor), [Shared expert](#shared-expert), [Auxiliary loss (Switch)](#auxiliary-loss-switch), [z-loss](#z-loss), [Capacity factor and dropped tokens](#capacity-factor-and-dropped-tokens) |
 | Reproduce | [Claims checker](#claims-checker), [Results immutability](#results-immutability) |
@@ -1654,7 +1657,7 @@ Each row is a README heading; the terms listed are the ones that heading uses or
 
 **How it is calculated.** `gpu` (the device name) is stored in each `results/full/run_*.json`; cost uses the price table by that name.
 
-**Worked example.** Of the 139 training runs in `results/full`, 129 ran on an H100 80GB and 10 on an H200 (README "Setup", Hardware row). At USD 3.95 per hour for H100 and 4.99 for H200, 300 s costs 0.33 and 0.42 USD.
+**Worked example.** Of the 160 training runs in `results/full`, 144 ran on an H100 80GB and 16 on an H200 (README "Setup", Hardware row). At USD 3.95 per hour for H100 and 4.99 for H200, 300 s costs 0.33 and 0.42 USD.
 
 **What it tells you.** Which numbers are comparable: loss, validation loss and MaxVio are not expected to depend on the card (no same-seed pair on both cards exists, so a small card effect is not excluded); tokens/s, peak memory and cost do.
 
@@ -2232,7 +2235,7 @@ Each row is a README heading; the terms listed are the ones that heading uses or
 
 **Further reading.** OLMoE (2409.02060).
 
-## 10. Newer techniques (implemented; ReMoE run, the rest not run yet)
+## 10. Newer techniques (implemented; ReMoE, Mixture-of-Depths, StableMoE and multi-token prediction run, the rest not run yet)
 
 ### ReMoE (ReLU routing)
 
@@ -2272,7 +2275,7 @@ Each row is a README heading; the terms listed are the ones that heading uses or
 
 ### Mixture-of-Depths (MoD)
 
-**In plain English.** In a MoD block only the top fraction of tokens of each sequence go through attention and the feed-forward network; the rest skip the block along the residual path. It saves compute along depth, where an MoE saves it along width.
+**In plain English.** In a MoD block only the top fraction of tokens of each sequence go through attention and the feed-forward network; the rest skip the block along the residual path. It saves compute along depth, where an MoE saves it along width. Implemented here; nine 30M-token runs are reported in the README (it wins on loss at equal FLOPs on both seeds, is not distinguishable from the unmodified model at equal tokens, and the measured speed-up is 1.2× to 1.3× where cards matched (1.03× against an H200 reference; no same-host A/B)).
 
 **How it is calculated.** A router scores each token; the top c = floor(capacity · T) tokens (at least 1) are processed and added as r · f(x) with r the router score, so the router gets gradient only through r. Evaluation cannot use the top-c of a whole sequence (it looks ahead), so the arms use a causal predictor (a small MLP trained with a binary cross-entropy) or a score threshold (`mod_eval`); the non-causal top-c is kept as a reference to measure the mismatch.
 
@@ -2280,7 +2283,7 @@ Each row is a README heading; the terms listed are the ones that heading uses or
 
 **What it tells you.** The claim is equal loss at fewer FLOPs, so the deciding comparison is loss at equal FLOPs against a FLOP-matched baseline of the same seed; at equal tokens a same-loss result means about 27% fewer FLOPs per token.
 
-**Where we use it.** `moelab/mod.py`; arms `mod-c125`, `mod-c125-s1`, `mod-moe-c125`, `mod-moe-c125-s1` and the references `mod-ref-dense-s1`, `mod-fm-dense`, `mod-fm-moe` (waves `mod`, `mod-refs`, USD 2.3 to 2.8 in total, **not run yet**, #14); `docs/learn/mixture-of-depths.md`.
+**Where we use it.** `moelab/mod.py`; arms `mod-c125`, `mod-c125-s1`, `mod-moe-c125`, `mod-moe-c125-s1` and the references `mod-ref-dense-s1`, `mod-fm-dense`, `mod-fm-moe` (waves `mod`, `mod-refs`, #14), run once with two seeds each (logged USD 1.95 for the nine; Modal billing is the source of truth): against the FLOP-matched references the loss **wins** (Δval -0.282 / -0.282 dense, -0.470 / -0.253 MoE), at equal tokens it is **inconclusive** (+0.016 / +0.056 dense, -0.022 / -0.008 MoE), and the tokens per second rose 1.22× to 1.33× where the card matched, against 1.38× from the analytic FLOP count. The references ran on an H200 in 3 of 4 runs. README section "Mixture-of-Depths (#14)"; `docs/learn/mixture-of-depths.md`.
 
 **Pitfalls.** The router gate is the raw score (not near 1 at initialisation), so early training may differ from a plain block. The speed gain is smaller than the FLOP saving because gathered tokens make irregular shapes. MoD cannot be combined with expert choice, ReLU routing or `monitor=True`.
 
@@ -2290,7 +2293,7 @@ Each row is a README heading; the terms listed are the ones that heading uses or
 
 ### StableMoE router freeze
 
-**In plain English.** Stop training the router after a set number of tokens so routing stops changing and the experts can settle. Only the freeze is implemented here, not the paper's distilled-router stage.
+**In plain English.** Stop training the router after a set number of tokens so routing stops changing and the experts can settle. Only the freeze is implemented here, not the paper's distilled-router stage. Six 30M-token runs are reported in the README: loss inconclusive at both freeze points, fluctuation lower after the freeze but by less than 2×, and an early freeze leaves load far less even.
 
 **How it is calculated.** `router_freeze_tokens` = N: every MoE router (and, by default, its selection bias) trains for the first ceil(N / tokens per step) steps and never again; it gets no gradient, so no optimiser step, momentum or weight decay reaches it.
 
@@ -2298,7 +2301,7 @@ Each row is a README heading; the terms listed are the ones that heading uses or
 
 **What it tells you.** The effect is read as a fall in routing fluctuation after the freeze, next to the loss. The router reads the hidden state, which keeps changing, so frozen router weights do not make the chosen experts constant: the fluctuation falls but need not reach zero.
 
-**Where we use it.** `moelab/stablemoe.py`; arms `stable-ctl`, `stable-f6m`, `stable-f15m` (each with `-s1`, wave `stablemoe`; the minimal slice `stable-f6m` plus `mtp-d1` is USD 2.6 to 3.1, **not run yet**, #16); `docs/learn/stablemoe-and-mtp.md`.
+**Where we use it.** `moelab/stablemoe.py`; arms `stable-ctl`, `stable-f6m`, `stable-f15m` (each with `-s1`, wave `stablemoe`, #16), run once (logged USD 3.55 for the six): Δval -0.039 / +0.133 (`stable-f6m`) and -0.053 / +0.027 (`stable-f15m`) against the control `stable-ctl`, **inconclusive**; the slot fluctuation after the freeze is 1.72× / 1.70× and 1.41× / 1.36× lower than the control's, under the 2× that counts, so **inconclusive**; MaxVio of `stable-f6m` is 3.584 / 3.572 against 0.766 / 1.432, which **loses** (the bias is frozen while load is still uneven). README section "StableMoE router freeze (#16)"; `docs/learn/stablemoe-and-mtp.md`.
 
 **Pitfalls.** A frozen router cannot adapt to a data shift. With ReLU routing the freeze also holds the λ controller, and `router_freeze_bias=False` is rejected there.
 
@@ -2316,7 +2319,7 @@ Each row is a README heading; the terms listed are the ones that heading uses or
 
 **What it tells you.** A falling curve means routing is settling. For the StableMoE arms it is the mechanism metric: it counts only if it changes at least 2x on both seeds.
 
-**Where we use it.** `track_churn=True` logs it between consecutive probes (`evals.churn`, `evals.churn_slot`); the `bal-bias` and `bal-bias-s1` traces can serve as the control. Not run yet (#16). Related and already measured: the routing-settling analysis (README section 5).
+**Where we use it.** `track_churn=True` logs it between consecutive probes (`evals.churn`, `evals.churn_slot`); `stable-ctl` is the matched control. Measured in the six `stable-*` runs (#16): the slot fluctuation averaged over the probes after the freeze is 0.155 / 0.155 (frozen at 6M) and 0.182 / 0.186 (frozen at 15M) against 0.267 / 0.263 and 0.256 / 0.253 for the control. Related and already measured: the routing-settling analysis (README section 5).
 
 **Pitfalls.** It is rejected for expert choice and ReLU routing (no fixed top-k per token). It needs a probe batch; it measures routing, not quality.
 
@@ -2334,9 +2337,9 @@ Each row is a README heading; the terms listed are the ones that heading uses or
 
 **What it tells you.** If it works, the main loss is lower at equal tokens; the price here is about +44% training FLOPs per head in this small model (the output head is as large as the trunk's non-embedding weights), and +57% for one head and +114% for two for the arms as configured, because their chunked head loss recomputes the logits in backward (see `docs/learn/stablemoe-and-mtp.md`), against the handbook's 7% to 37% for much larger models.
 
-**Where we use it.** `moelab/mtp.py`; arms `mtp-d1`, `mtp-d2`, `mtp-d1-w01` (each with `-s1`, wave `mtp`, USD 5.4 to 6.3; with the freeze arms all 12 runs are USD 8.4 to 9.9; **not run yet**, #16).
+**Where we use it.** `moelab/mtp.py`; arms `mtp-d1`, `mtp-d2`, `mtp-d1-w01` (each with `-s1`, wave `mtp`, #16), run once (logged USD 3.18 for the six): the main validation loss is lower than the control `stable-ctl` on both seeds in all three arms (-0.102 / -0.049 for `mtp-d1`) but only one seed of one arm clears 0.09, so **inconclusive**, and the arms sit close to `bal-bias` (-0.002 / +0.016 for `mtp-d1`). README section "Multi-token prediction (#16)"; `docs/learn/stablemoe-and-mtp.md`.
 
-**Pitfalls.** The cost is analytic, not measured. The logged `loss` is the main loss only. The heads' loss is chunked (`mtp_ce_chunk`) to limit memory.
+**Pitfalls.** The cost is analytic; the measured tokens per second differed by about 30% between runs of identical cost, so they do not measure it. The logged `loss` is the main loss only. The heads' loss is chunked (`mtp_ce_chunk`) to limit memory.
 
 **Code.** `moelab/mtp.py::combine`, `moelab/mtp.py::shift`
 

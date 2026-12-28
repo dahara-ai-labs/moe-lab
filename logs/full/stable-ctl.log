@@ -1,0 +1,21 @@
+[stable-ctl] 915 steps x 32,768 tok from clock 0M | ffn=moe E=64 k=8 h=128 | params total 139.9M active 40.9M | NVIDIA H100 80GB HBM3
+[stable-ctl]    1.5M  train 7.5811  val 7.5100 maxvio 6.78 dead 65  44,978 tok/s
+[stable-ctl]    3.0M  train 7.0660  val 7.0108 maxvio 6.39 dead 314  37,828 tok/s
+[stable-ctl]    4.5M  train 6.6655  val 6.5762 maxvio 5.75 dead 109  36,185 tok/s
+[stable-ctl]    6.0M  train 6.3139  val 6.3548 maxvio 5.38 dead 55  36,758 tok/s
+[stable-ctl]    7.5M  train 6.1568  val 6.1449 maxvio 5.03 dead 27  37,908 tok/s
+[stable-ctl]    9.0M  train 5.9287  val 5.9610 maxvio 4.66 dead 11  39,920 tok/s
+[stable-ctl]   10.5M  train 5.7558  val 5.8075 maxvio 4.39 dead 10  43,320 tok/s
+[stable-ctl]   12.0M  train 5.6224  val 5.6789 maxvio 4.04 dead 2  46,712 tok/s
+[stable-ctl]   13.5M  train 5.5225  val 5.5690 maxvio 3.31 dead 2  50,068 tok/s
+[stable-ctl]   15.0M  train 5.4203  val 5.4784 maxvio 2.69 dead 1  53,500 tok/s
+[stable-ctl]   16.5M  train 5.3568  val 5.3947 maxvio 1.90 dead 1  56,819 tok/s
+[stable-ctl]   18.0M  train 5.2340  val 5.3189 maxvio 1.11 dead 0  60,046 tok/s
+[stable-ctl]   19.5M  train 5.2157  val 5.2367 maxvio 1.01 dead 0  63,133 tok/s
+[stable-ctl]   21.0M  train 5.1114  val 5.1657 maxvio 0.93 dead 2  65,989 tok/s
+[stable-ctl]   22.5M  train 5.0527  val 5.0890 maxvio 1.01 dead 3  68,738 tok/s
+[stable-ctl]   24.0M  train 4.9958  val 5.0197 maxvio 0.86 dead 3  71,347 tok/s
+[stable-ctl]   25.5M  train 4.9483  val 4.9663 maxvio 0.93 dead 2  73,819 tok/s
+[stable-ctl]   27.0M  train 4.8179  val 4.8690 maxvio 0.82 dead 4  76,127 tok/s
+[stable-ctl]   28.5M  train 4.7198  val 4.7759 maxvio 0.70 dead 4  78,382 tok/s
+[stable-ctl] done: val 4.7067 | 80,508 tok/s | peak 57.59 GiB | 432s | $0.474

@@ -60,7 +60,7 @@ with `mtp_weight` $`\lambda`$ (0.3 for the first 10T tokens then 0.1 in DeepSeek
 
 ## What we measured here
 
-**Not run yet ([open issue #16](https://github.com/daharalabs/moe-lab/issues/16)).** The code, tests and arms exist; no arm has been trained. Not implemented: StableMoE's distillation of a word-embedding router (stage 1) and its distilled-router stage 2. This page is the pre-registration of what will be tested; it is updated with the results PR.
+**Run: twelve training runs, results at the end of this section ([issue #16](https://github.com/daharalabs/moe-lab/issues/16) stays open for what was not run).** The code, tests and arms are in. Not implemented: StableMoE's distillation of a word-embedding router (stage 1) and its distilled-router stage 2. The rest of this section up to *Result* is the pre-registration that was written before any run; it is kept as it was.
 
 Waves `stablemoe` and `mtp`, each arm the `bal-bias` recipe (30M tokens) plus one switch, two seeds (`-s1`):
 
@@ -73,9 +73,18 @@ Waves `stablemoe` and `mtp`, each arm the `bal-bias` recipe (30M tokens) plus on
 
 Metrics: val, and for the freeze arms the routing fluctuation between consecutive evaluations (`evals.churn`, `evals.churn_slot` in the run file). Tests check that the frozen weights do not move and that a run frozen at step 8 holds exactly the router a run stopped at step 8 holds.
 
-**Cost.** In this small model the output head (vocabulary 50,304 x width 384) is larger than the trunk's active non-embedding weights, so each MTP head adds about 44% to the analytic training FLOPs per token (`counts()['flops_per_token_train']`), 57% for one head and 114% for two once the heads' loss is chunked (the chunk recomputes the logits in backward); the handbook's 7% to 37% are for much larger models. Wall time is not measured yet. Each head's fp32 logits are 32 x 1,024 x 50,304 x 4 B = 6.15 GiB, against a 55.2 GiB peak for the control on an 80 GiB card, which is why the head loss is chunked; the peak is estimated, not measured.
+**Cost.** In this small model the output head (vocabulary 50,304 x width 384) is larger than the trunk's active non-embedding weights, so each MTP head adds about 44% to the analytic training FLOPs per token (`counts()['flops_per_token_train']`), 57% for one head and 114% for two once the heads' loss is chunked (the chunk recomputes the logits in backward); the handbook's 7% to 37% are for much larger models. Wall time was measured in the runs but is too noisy to price the heads (see *Result*). Each head's fp32 logits are 32 x 1,024 x 50,304 x 4 B = 6.15 GiB, against a 55.2 GiB peak for the control on an 80 GiB card, which is why the head loss is chunked; the measured peak with the heads was 55.2 to 58.9 GiB.
 
-**How to read the result.** Freeze: the fluctuation after the switch should be clearly below the control's at the same checkpoint. Win: val within 0.09 of the control or better. Loss: worse by more than 0.09 on both seeds. MTP: compare $`L_{main}`$ only (the logged `loss` and the evaluation loss), never the weighted total; the extra cost is compute, so also state the tokens per second. The pass rule applies as everywhere (|Δval| above 0.09 on both seeds; 2x for mechanism metrics; otherwise *inconclusive*).
+**How to read the result.** Freeze: the fluctuation after the switch should be clearly below the control's at the same checkpoint. Win: val within 0.09 of the control or better. Loss: worse by more than 0.09 on both seeds. MTP: compare $`L_{main}`$ only (the logged `loss` and the evaluation loss), never the weighted total; the extra cost is compute, so also state the tokens per second. The pass rule applies as everywhere (|Δval| above 0.09 on both seeds; 2x for mechanism metrics; otherwise *inconclusive*). The *Win* and *Loss* wording above is looser than the pass rule; the pass rule is the stricter one and decides.
+
+**Result.** The README sections [StableMoE router freeze (#16)](../../README.md#stablemoe-router-freeze-16) and [Multi-token prediction (#16)](../../README.md#multi-token-prediction-16) have every number; in short, under the pass rule above:
+
+- **Freeze, loss: inconclusive at both points.** `stable-f6m` against `stable-ctl`: -0.039 / +0.133 (the seeds disagree in sign); `stable-f15m`: -0.053 / +0.027. Against `bal-bias` both arms are higher on both seeds, but one seed of each is under 0.09.
+- **Freeze, fluctuation: lower, but under 2×.** The slot fluctuation after the freeze is 1.72× / 1.70× lower than the control's for the freeze at 6M tokens and 1.41× / 1.36× for 15M, so the 2× mechanism rule is not met. The router's input keeps moving, so in set mode 0.77 of tokens still change at least one of their 8 experts between probes after the 6M freeze.
+- **Freeze, balance: an early freeze loses.** `stable-f6m` has MaxVio 3.584 / 3.572 against 0.766 / 1.432 for the control: the router and the sign bias were frozen at MaxVio 5.16 / 5.23. `stable-f15m` (2.175 / 1.778) is inconclusive.
+- **MTP, loss: inconclusive for all three arms.** Lower than `stable-ctl` on both seeds (by 0.04 to 0.10), one seed of one arm clears 0.09; close to `bal-bias` (within ±0.061). The control is itself +0.100 / +0.065 above `bal-bias`, so the gap to the control is not evidence of a gain.
+- **MTP, cost: analytic +56.9% (one head) and +113.8% (two heads) training FLOPs per token; measured tokens per second differ by about 30% between runs of identical cost, so they do not price the heads.** Peak memory 55.2 to 58.9 GiB, no increase over the control's 55.4 / 57.6.
+- All twelve runs ran in a Modal workspace different from every earlier run, on an H100 (ten) or an H200 (`stable-f6m` and `-s1`); they cost \$3.55 (freeze) and \$3.18 (MTP) as logged. Distillation stages, a freeze with a trainable bias and speculative decoding with the heads were not run.
 
 ## Common mistakes
 

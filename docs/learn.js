@@ -158,8 +158,9 @@ window.MOELAB_LEARN = {
    "issues": [
     14
    ],
-   "status": "implemented",
-   "pr": "PR #82",
+   "status": "results",
+   "pr": "Part II",
+   "verdict": "Wins on loss at equal FLOPs on both seeds (-0.282 / -0.282 dense, -0.470 / -0.253 MoE against the FLOP-matched references), but the margin is about what 38% more tokens buys: at equal tokens it is inconclusive (+0.016 / +0.056 dense, -0.022 / -0.008 MoE). Measured speed-up 1.2× to 1.3× where cards matched (1.03× against an H200 reference; no same-host A/B), against 1.38× from the FLOP count; the causal evaluation costs under 0.0002 in loss.",
    "one": "Let only a fraction of tokens go through each block; the rest skip it on the residual path.",
    "idea": "MoE saves compute by sending each token to few experts. Mixture-of-Depths saves compute along another axis, depth: in a block, a small router picks a fixed fraction of the tokens to run through attention and the FFN, and the other tokens skip the block entirely (the residual stream carries them unchanged). FLOPs per sequence are fixed and known in advance, and the idea composes with MoE.",
    "formula": "top-c tokens by router score are processed; others pass through unchanged",
@@ -172,8 +173,9 @@ window.MOELAB_LEARN = {
    "issues": [
     16
    ],
-   "status": "implemented",
-   "pr": "PR #81",
+   "status": "results",
+   "pr": "Part II",
+   "verdict": "Loss is inconclusive for both freeze points (-0.039 / +0.133 and -0.053 / +0.027 against the matched control) and for all three multi-token-prediction arms (-0.102 / -0.049, -0.039 / -0.068, -0.065 / -0.067 against the control, close to sign bias). The freeze lowers routing fluctuation 1.4× to 1.7×, under the 2× that counts, and a freeze at 6M tokens leaves load far less even. The distillation stages are not implemented.",
    "one": "Freeze the router after a while so routing stops churning; add a head that predicts a further token.",
    "idea": "Two cheap additions bundled in one study. StableMoE observes that a token's expert keeps changing early in training, which is wasteful; it freezes the router after some number of tokens so the experts can settle. Multi-token prediction (MTP) adds a small extra head that predicts the token after next, giving the model a denser training signal at an extra training cost (the handbook quotes about 37% longer early steps on large runs and 7% on a 14B MoE).",
    "formula": "total loss = L_next + λ · L_next-next, with λ = 0.3 then 0.1 (DeepSeek-V3)",
