@@ -73,9 +73,11 @@ def test_no_removal_detects_lost_headings_images_and_findings():
 
 def test_no_removal_treats_a_moved_repository_badge_as_the_same_image():
     badge = '<img src="https://github.com/{}/moe-lab/actions/workflows/ci.yml/badge.svg">'
-    old, new = badge.format('sourav-dhar'), badge.format('daharalabs')
-    assert check_no_removal.removed((old, ''), (new, '')) == {}
-    assert check_no_removal.removed((old, ''), ('', '')) == {'images': [new.split('"')[1]]}
+    new = badge.format('dahara-ai-labs')
+    for owner in ('sourav-dhar', 'daharalabs'):
+        old = badge.format(owner)
+        assert check_no_removal.removed((old, ''), (new, '')) == {}
+        assert check_no_removal.removed((old, ''), ('', '')) == {'images': [new.split('"')[1]]}
 
 
 def test_attribution_guard_flags_ai_authorship():
