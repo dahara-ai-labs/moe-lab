@@ -1368,3 +1368,5 @@ python tools/export_site.py                                  # docs/data.js for 
 * N. Muennighoff et al. *OLMoE*, 2024 · Mixtral routing analysis, 2024 · *Super Experts*, 2025 · *REAP*, 2025
 * T. Gale et al. *MegaBlocks*, 2022 (dropless) · Komatsuzaki et al. *Sparse Upcycling*, 2022 · Qwen Team, *Qwen1.5-MoE*, 2024 (partitioned upcycling); clone-family collapse and probabilistic selection are examined in this repo
 * The papers behind every claim: [`papers/moe/INDEX.md`](papers/moe/INDEX.md) and [`papers/deepseek/INDEX.md`](papers/deepseek/INDEX.md)
+
+Part of [Dahara AI Labs](https://daharalabs.com), an independent AI research lab. Read about [this project on the lab's site](https://daharalabs.com/work/moe-lab/).
